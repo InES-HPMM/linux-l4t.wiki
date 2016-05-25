@@ -38,7 +38,7 @@ i2c7: i2c@546c0000 {
 		};
 };
 ```
-* and the video interface of the TX1 (in short: VI2)
+* and the video interface of the TX1 (in short: VI2) with two ports
 ```
 host1x {
 		vi {
