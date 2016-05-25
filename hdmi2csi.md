@@ -64,6 +64,8 @@ In order to run the drivers, a Jetson TX1 development board is required. Ensure 
 It is necessary to replace the Kernel, Modules and device tree with those from this repository.
 A good Wiki for compiling TX1 source code is available at: http://developer.ridgerun.com/wiki/index.php?title=Compiling_Tegra_X1_source_code
 
+Note that for the L4T R23.1/23.2 releases the userspace is in 32bit, but the Kernel in 64bit.
+
 In the end the following files need to be replaced by our custom versions:
 * Kernel Image (`make Image`)
 * Kernel modules (most importantly tc358840.ko) (`make modules`)
