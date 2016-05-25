@@ -57,3 +57,20 @@ host1x {
 		};
 };
 ```
+
+# Compiling the kernel and drivers
+In order to run the drivers, a Jetson TX1 development board is required. Ensure that it is flashed with either L4T R23.1 or R23.2. The newer version R24.1 is not yet supported.
+
+It is necessary to replace the Kernel, Modules and device tree with those from this repository.
+A good Wiki for compiling TX1 source code is available at: http://developer.ridgerun.com/wiki/index.php?title=Compiling_Tegra_X1_source_code
+
+In the end the following files need to be replaced by our custom versions:
+* Kernel Image
+* Kernel modules (most importantly tc358840.ko)
+* Device Tree Blob tegra210-jetson-tx1-p2597-2180-a01-devkit-hdmi-4k.dtb
+
+# Capturing HDMI video with the HDMI2CSI module
+The GStreamer framework is supported for video capturing. The following command can be used to capture a HDMI input at 1080p60 plugged into the _HDMI-A_ input:
+```shell
+gst-launch-1.0 v4l2src ! 'video/x-raw, width=1920, height=1080, framerate=60/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=1920, height=1080, framerate=60/1, format=I420' ! nvoverlaysink sync=true
+```
