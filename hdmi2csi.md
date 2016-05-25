@@ -10,7 +10,7 @@ More information about the hardware as well as contact information for ordering 
 Fig. 1:  The HDMI2CSI Board attached to the [Nvidia TX1 Evaluation Board](http://www.nvidia.com/object/jetson-tx1-dev-kit.html)
 
 ## Drivers
-The drivers to use the HDMI2CSI board are available in the https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1 branch of this repository. The [Linux4Tegra R23.1](https://developer.nvidia.com/embedded/linux-tegra-r231) from Nvidia is the underlying operating system based on the Linux kernel 3.10. The _hdmi2csi/l4t-r23-1_ branch is a fork of the [tegra-l4t-r23.1 tag](http://nv-tegra.nvidia.com/gitweb/?p=linux-3.10.git;a=commit;h=cdddc523aafea574cd2d83d6f3455ae403b27354) by Nvidia with custom drivers for the TC358840 HDMI-to-CSI bridge chip on top.
+The drivers to use the HDMI2CSI board are available in the https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1 branch of this repository. The underlying operating system is [Linux4Tegra R23.1](https://developer.nvidia.com/embedded/linux-tegra-r231) from Nvidia, which is based on the Linux kernel 3.10. The _hdmi2csi/l4t-r23-1_ branch is a fork of the [tegra-l4t-r23.1 tag](http://nv-tegra.nvidia.com/gitweb/?p=linux-3.10.git;a=commit;h=cdddc523aafea574cd2d83d6f3455ae403b27354) by Nvidia with custom drivers for the TC358840 HDMI-to-CSI bridge chip on top.
 
 The drivers are written in the [Video4Linux2 (V4L2)](https://linuxtv.org/downloads/v4l-dvb-apis/) framework and have full device tree support.
 #### Structure
