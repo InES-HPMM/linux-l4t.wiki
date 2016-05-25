@@ -1,0 +1,59 @@
+### Introduction
+The High-Performance Multimedia Group has developed a High Definition Multimedia Interface (HDMI®) to MIPI®Camera Serial Interface Type 2 (CSI-2) converter module (HDMI2CSI) as a plug in to the [NVIDIA Jetson TX1 development kit](http://www.nvidia.com/object/jetson-tx1-dev-kit.html).
+
+The HDMI2CSI module supports 4K video resolution for next-generation embedded Ultra High Definition video applications. The HDMI2CSI module offers two 4K/2K HDMI video and audio streams to be simultaneously converted in MIPI CSI-2 video and TDMI audio format that can be processed by the Jetson TX1 processor.
+
+More information about the hardware as well as contact information for ordering is available at the [HPMM-blog](https://blog.zhaw.ch/high-performance/2016/05/20/4k-hdmi-to-csi-interface-for-tx1-evalboard/).
+
+![hdmi2csi_tx1-1-676x615](https://cloud.githubusercontent.com/assets/19492370/15536503/d9d2a564-2271-11e6-90bf-0fccabc76d8f.png)
+
+Fig. 1:  The HDMI2CSI Board attached to the [Nvidia TX1 Evaluation Board](http://www.nvidia.com/object/jetson-tx1-dev-kit.html)
+
+### Drivers
+The drivers to use the HDMI2CSI board are available in the https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1 branch of this repository. The [Linux4Tegra R23.1](https://developer.nvidia.com/embedded/linux-tegra-r231) from Nvidia is the underlying operating system based on the Linux kernel 3.10. The _hdmi2csi/l4t-r23-1_ branch is a fork of the [tegra-l4t-r23.1 tag](http://nv-tegra.nvidia.com/gitweb/?p=linux-3.10.git;a=commit;h=cdddc523aafea574cd2d83d6f3455ae403b27354) by Nvidia with custom drivers for the TC358840 HDMI-to-CSI bridge chip on top.
+
+The drivers are written in the [Video4Linux2 (V4L2)](https://linuxtv.org/downloads/v4l-dvb-apis/) framework and have full device tree support.
+#### Structure
+Three main components are necessary for a V4L2 driver:
+* Host driver: [tegra_vi2](https://github.com/InES-HPMM/linux-l4t/blob/hdmi2csi/l4t-r23-1/drivers/media/platform/tegra_vi2.c) - This driver has originally been developed by [Avionic Design](http://avionic-design.de/en/home.html) for the [Meerkat Nvidia TK1 platform](https://github.com/avionic-design/linux-l4t/tree/meerkat/l4t-r21-4) and was ported to the TX1 by the HPMM research group
+* Sensor (subdevice) driver: [tc358840](https://github.com/InES-HPMM/linux-l4t/blob/hdmi2csi/l4t-r23-1/drivers/media/i2c/tc358840.c) - Based on the predecessor TC358743, this driver was developed by the HPMM research group and is getting into [Linux Media](https://lwn.net/Articles/680945/)
+* Video buffer driver: [tegra_vi2_vidq](https://github.com/InES-HPMM/linux-l4t/blob/hdmi2csi/l4t-r23-1/drivers/media/platform/tegra_vi2_vidq.c) - The [videobuf2 API](https://lwn.net/Articles/447435/) is used with contiguous DMA buffers
+
+The hardware-specific device configuration is handled in the [Device Tree source file](https://github.com/InES-HPMM/linux-l4t/blob/hdmi2csi/l4t-r23-1/arch/arm64/boot/dts/tegra210-jetson-tx1-p2597-2180-a01-devkit.dts). It consists of two parts: 
+* The two TC358840 subdevices as I2C nodes
+```
+i2c7: i2c@546c0000 {
+		/* HDMI IN A (4K) */
+		tc358840xbg@0f {
+
+			...
+
+		};
+
+		/* HDMI IN B (Full HD) */
+		tc358840xbg@1f {
+			
+			...
+
+		};
+};
+```
+* and the video interface of the TX1 (in short: VI2)
+```
+host1x {
+		vi {
+			...
+
+			/* HDMI IN A */
+			port@0 {
+				...
+			};
+
+			/* HDMI IN B */
+			port@2 {
+				...
+				};
+			};
+		};
+};
+```
