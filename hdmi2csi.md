@@ -75,6 +75,10 @@ In the end the following files need to be replaced by our custom versions:
 * Device Tree Blob tegra210-jetson-tx1-p2597-2180-a01-devkit-hdmi-4k.dtb (`make dtbs`)
 
 # Capturing HDMI video with the HDMI2CSI module
+Make sure the subdevice driver is loaded:
+```shell
+sudo modprobe tc358840
+```
 The GStreamer framework is supported for video capturing. The following command can be used to capture a HDMI input at 1080p60 plugged into the _HDMI-A_ input and display it on a display attached to the HDMI output:
 ```shell
 gst-launch-1.0 v4l2src ! 'video/x-raw, width=1920, height=1080, framerate=60/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=1920, height=1080, framerate=60/1, format=I420' ! nvoverlaysink sync=true
