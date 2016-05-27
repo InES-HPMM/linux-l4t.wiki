@@ -102,8 +102,8 @@ gst-launch-1.0 v4l2src device=/dev/video0 do-timestamp=true ! 'video/x-raw, widt
 ```
 
 # Further Development
-The high framerates can currently only be achieved with the nvidia-accelerated path _(memory:NVMM), nvvidconv, nvoverlaysink_. The v4l2src is delivering buffers in the MMAP io-mode.
+The high framerates can currently only be achieved with the nvidia-accelerated path _(memory:NVMM), nvvidconv, nvoverlaysink_. The v4l2src is delivering buffers in the _MMAP_ io-mode.
 
-For other paths (i.e. to xvimagesink or to a custom appsink) it is necessary to use a different io-mode, like Userptr. Development of Userptr (and Dmabuf) modes are the next planned development step.
+For other paths (i.e. to xvimagesink or to a custom appsink) it is necessary to use a different io-mode, like _Userptr_. Development of Userptr (and Dmabuf) modes are the next planned development step.
 
 Also the drivers in the dev-branches will be rewritten to be better maintainable.
