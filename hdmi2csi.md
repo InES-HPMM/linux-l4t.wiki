@@ -10,10 +10,20 @@ More information about the hardware as well as contact information for ordering 
 Fig. 1:  The HDMI2CSI Board attached to the [Nvidia TX1 Evaluation Board](http://www.nvidia.com/object/jetson-tx1-dev-kit.html)
 
 ## Drivers
-The drivers to use the HDMI2CSI board are available in the https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1 branch of this repository. The underlying operating system is [Linux4Tegra R23.1](https://developer.nvidia.com/embedded/linux-tegra-r231) from Nvidia, which is based on the Linux kernel 3.10. The _hdmi2csi/l4t-r23-1_ branch is a fork of the [tegra-l4t-r23.1 tag](http://nv-tegra.nvidia.com/gitweb/?p=linux-3.10.git;a=commit;h=cdddc523aafea574cd2d83d6f3455ae403b27354) by Nvidia with custom drivers for the TC358840 HDMI-to-CSI bridge chip on top.
+The drivers to use the HDMI2CSI board are available in the https://github.com/InES-HPMM/linux-l4t/ repository. There are different branches for different versions of the underlying operating system. The OS is [Linux4Tegra](https://developer.nvidia.com/embedded/linux-tegra) from Nvidia, which is based on the Linux kernel 3.10. The _hdmi2csi/l4t-r23-1_ branch is a fork of the [tegra-l4t-r23.1 tag](http://nv-tegra.nvidia.com/gitweb/?p=linux-3.10.git;a=commit;h=cdddc523aafea574cd2d83d6f3455ae403b27354) by Nvidia with custom drivers for the TC358840 HDMI-to-CSI bridge chip on top. There is also a branch for the newest Release R24.1 and a development branch for new driver features.
 
-The drivers are written in the [Video4Linux2 (V4L2)](https://linuxtv.org/downloads/v4l-dvb-apis/) framework and have full device tree support.
+#### Features
+The supported features vary based on the branch:
+
+| **Branch** | **L4T Version** | **Dynamic Format Resolve** | **Max. Resolution** | **Development Branch** |
+| ---------- | --------------- | -------------------------- | ------------------- | ---------------------- |
+| [hdmi2csi/l4t-r23-1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1) | R23.1 | Yes | 1080p60 | No |
+| [hdmi2csi/l4t-r23-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1) | R23.1 | No | 2160p30 | Yes |
+| [hdmi2csi/l4t-r23-1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1) | R24.1 | Yes | 1080p60 | No |
+
 #### Structure
+The drivers are written in the [Video4Linux2 (V4L2)](https://linuxtv.org/downloads/v4l-dvb-apis/) framework and have full device tree support.
+
 Three main components are necessary for a V4L2 driver:
 * Host driver: [tegra_vi2](https://github.com/InES-HPMM/linux-l4t/blob/hdmi2csi/l4t-r23-1/drivers/media/platform/tegra_vi2.c) - This driver has originally been developed by [Avionic Design](http://avionic-design.de/en/home.html) for the [Meerkat Nvidia TK1 platform](https://github.com/avionic-design/linux-l4t/tree/meerkat/l4t-r21-4) and was ported to the TX1 by the HPMM research group
 * Sensor (subdevice) driver: [tc358840](https://github.com/InES-HPMM/linux-l4t/blob/hdmi2csi/l4t-r23-1/drivers/media/i2c/tc358840.c) - Based on the predecessor TC358743, this driver was developed by the HPMM research group and is getting into [Linux Media](https://lwn.net/Articles/680945/)
