@@ -69,7 +69,7 @@ host1x {
 ```
 
 # Compiling the kernel and drivers
-In order to run the drivers, a Jetson TX1 development board is required. Ensure that it is flashed with either L4T R23.1 or R23.2. The newer version R24.1 is not yet supported.
+In order to run the drivers, a Jetson TX1 development board is required. Ensure that it is flashed with the L4T version corresponding to the branch used (R23.1 or 24.1).
 
 It is necessary to replace the Kernel, Modules and device tree with those from this repository.
 
