@@ -99,9 +99,9 @@ Capturing 2160p30 is currently only supported by the [hdmi2csi/l4t-r24-1-dev-4K]
  * [jetson_clocks_max.sh](https://github.com/InES-HPMM/tx1-scripts/blob/master/jetson_clocks_max.sh)
  * [max_perf.sh](https://github.com/InES-HPMM/tx1-scripts/blob/master/max_perf.sh)
 ```shell
-$ sudo su
-# ./jetson_clocks_max.sh
-# ./max_perf.sh
+sudo su
+./jetson_clocks_max.sh
+./max_perf.sh
 ```
 
 Capture 2160p30 and display it on the HDMI display:
