@@ -96,6 +96,8 @@ gst-launch-1.0 v4l2src ! 'video/x-raw, width=1920, height=1080, framerate=60/1, 
 ```
 
 Capturing 2160p30 is currently only supported by the [hdmi2csi/l4t-r24-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1-dev-4K) dev branch. It is also necessary to set the TX1 to maximum performance by running the performance script: `jetson_clocks_max.sh` from the [Nvidia Documentation](http://developer.nvidia.com/embedded/dlc/l4t-documentation-24-1). There is also a script in the [Tegra Linux Driver Package R24.1 Release Notes PDF](http://developer.download.nvidia.com/embedded/L4T/r24_Release_v1.0/Docs/Tegra_Linux_Driver_Package_Release_Notes_R24.1.pdf?autho=1464348180_e6c0d91a235fa2f33b5022adae8d0dc3&file=Tegra_Linux_Driver_Package_Release_Notes_R24.1.pdf) in chapter 2.3 "Maximizing TX1 performance" which is similar.
+ * [jetson_clocks_max.sh](https://github.com/InES-HPMM/tx1-scripts/blob/master/jetson_clocks_max.sh)
+ * [max_perf.sh](https://github.com/InES-HPMM/tx1-scripts/blob/master/max_perf.sh)
 
 ```shell
 gst-launch-1.0 v4l2src device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=3840, height=2160, framerate=30/1, format=I420' ! nvoverlaysink sync=false
