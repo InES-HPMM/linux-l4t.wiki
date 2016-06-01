@@ -30,6 +30,12 @@ Three main components are necessary for a V4L2 driver:
 * Sensor (subdevice) driver: [tc358840](https://github.com/InES-HPMM/linux-l4t/blob/hdmi2csi/l4t-r23-1/drivers/media/i2c/tc358840.c) - Based on the predecessor TC358743, this driver was developed by the HPMM research group and is getting into [Linux Media](https://lwn.net/Articles/680945/)
 * Video buffer driver: [tegra_vi2_vidq](https://github.com/InES-HPMM/linux-l4t/blob/hdmi2csi/l4t-r23-1/drivers/media/platform/tegra_vi2_vidq.c) - The [videobuf2 API](https://lwn.net/Articles/447435/) is used with contiguous DMA buffers
 
+<img src="https://cloud.githubusercontent.com/assets/19492370/15706360/759c3d12-27f3-11e6-9a85-3ea32097d5ee.jpg" alt="software_overview" width="800px;"/>
+
+Fig.2: Hardware and software components for using HDMI2CSI with a Nvidia Jetson TX1 host processor
+
+### Configuration
+
 The hardware-specific device configuration is handled in the [Device Tree source file](https://github.com/InES-HPMM/linux-l4t/blob/hdmi2csi/l4t-r23-1/arch/arm64/boot/dts/tegra210-jetson-tx1-p2597-2180-a01-devkit.dts). It consists of two parts: 
 * The two TC358840 subdevices as I2C nodes
 ```
