@@ -118,12 +118,13 @@ Capture 2160p30 and display it on the HDMI display:
 gst-launch-1.0 v4l2src device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=3840, height=2160, framerate=30/1, format=I420' ! nvoverlaysink sync=false
 ```
 
-Alternatively you can use the Userptr or Dmabuf mode, but only when the output is `xvimagesink`:
+Alternatively you can use the Userptr or Dmabuf mode, but only when the output is `xvimagesink`. For this to work, first apply these [[changes to GStreamer|BuildGStreamer]].
 ```shell
 gst-launch-1.0 v4l2src io-mode=4 device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! xvimagesink sync=false
 
 gst-launch-1.0 v4l2src io-mode=3 device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! xvimagesink sync=false
 ```
+
 
 # Further Development
 The high framerates can currently only be achieved with the nvidia-accelerated path _(memory:NVMM), nvvidconv, nvoverlaysink_. The v4l2src is delivering buffers in the _MMAP_ io-mode.
