@@ -42,7 +42,7 @@ gst-launch-1.0 v4l2src io-mode=2 device=/dev/video0 do-timestamp=true ! 'video/x
 gst-launch-1.0 v4l2src io-mode=2 device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=3840, height=2160, framerate=30/1, format=I420' ! nvvidconv ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=I420' ! xvimagesink sync=false
 ```
 
-Reference:
+### References 
 * [1 - Presentation on Hardware accelerated video streaming with V4L2](http://events.linuxfoundation.org/sites/events/files/slides/slides_4.pdf)
 * [2- Presentation on using DMABUF on embedded systems and GStreamer](http://events.linuxfoundation.org/sites/events/files/slides/ELCE-DMABUF.pdf)
 * [3 - Presentation on Pushing GStreamer to its Limits](https://gstreamer.freedesktop.org/data/events/gstreamer-conference/2013/GStreamer%20Conference%202013%20-%20Michael%20Olbrich%20-%20Multimedia%20on%20Embedded%20Linux:%20Pushing%20GStreamer%20to%20its%20Limits.pdf)
