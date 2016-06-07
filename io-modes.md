@@ -1,4 +1,4 @@
-### Current state of support for io-modes
+### Support for io-modes
 As of commit https://github.com/InES-HPMM/linux-l4t/commit/75f0f45e02cffb6e02b7e6fcf1f2757a9b0cafa2
 
 The _v4l2src_ GStreamer plugin offers different methods for pushing buffers through a pipeline. A user can choose the mode by setting the `io-mode` property. The variants are (as of Gst 1.8.0):
@@ -10,6 +10,7 @@ The _v4l2src_ GStreamer plugin offers different methods for pushing buffers thro
 
 To improve execution speed of a Video Processing pipeline, it is desired to reduce the copying of buffers to a minimum, since this is an expensive CPU operation. The most difficult operation in this regard is passing buffers to a hardware-accelerated block (e.g. scaler) and getting them back into the pipeline. Presentation [2] shows that when using MMAP, there is a copy operation required when passing the buffers and one more copy when getting them back. Userptr is an improvement, since a copy is only required for getting the buffers back. Using Dmabuf is described as the optimal solution, since both passing and getting buffers back can be done without the need to copy.
 
+### Current State
 The current state of L4T R24.1 and the drivers allows the following scenarios:
 (Default is GSt 1.2.4. But in situations with (*) GSt 1.8.0 was used.)
 
@@ -23,6 +24,7 @@ The current state of L4T R24.1 and the drivers allows the following scenarios:
 (*) In order to use these modes, this patch needs to be applied to _GStreamer Plugins Good_ (1.8.0/1.6.0): 
 [[changes to GStreamer|BuildGStreamer]]
 
+### Examples
 Pipelines:
 
 ```shell
