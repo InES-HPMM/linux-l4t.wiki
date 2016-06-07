@@ -123,7 +123,7 @@ gst-launch-1.0 v4l2src device=/dev/video0 do-timestamp=true ! 'video/x-raw, widt
 ```
 
 #### Userptr/Dmabuf mode
-Alternatively you can use the _Userptr_ or _Dmabuf_ mode for passing buffers, but only when the display sink is `xvimagesink`. For this to work, first apply these [[changes to GStreamer|BuildGStreamer]]. This method can also be used to write to a openGL display sink.
+Alternatively you can use the _Userptr_ or _Dmabuf_ mode for passing buffers, but only when the display sink is `xvimagesink`. For this to work, first apply these [[changes to GStreamer|BuildGStreamer]]. This method can also be used to write to a openGL display sink, but it is (currently) not possible to use the `nvvidconv` element with these modes.
 ```shell
 gst-launch-1.0 v4l2src io-mode=4 device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! xvimagesink sync=false
 
