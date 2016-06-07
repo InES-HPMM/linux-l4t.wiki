@@ -10,7 +10,7 @@ More information about the hardware as well as contact information for ordering 
 Fig. 1:  The HDMI2CSI Board attached to the [Nvidia TX1 Evaluation Board](http://www.nvidia.com/object/jetson-tx1-dev-kit.html)
 
 ## Drivers
-The drivers to use the HDMI2CSI board are available in the https://github.com/InES-HPMM/linux-l4t/ repository. There are different branches for different versions of the underlying operating system. The OS is [Linux4Tegra](https://developer.nvidia.com/embedded/linux-tegra) from Nvidia, which is based on the Linux kernel 3.10. The _hdmi2csi/l4t-r23-1_ branch is a fork of the [tegra-l4t-r23.1 tag](http://nv-tegra.nvidia.com/gitweb/?p=linux-3.10.git;a=commit;h=cdddc523aafea574cd2d83d6f3455ae403b27354) by Nvidia with custom drivers for the TC358840 HDMI-to-CSI bridge chip on top. There is also a branch for the newest Release R24.1 and a development branch for new driver features.
+The drivers to use the HDMI2CSI board are available in the https://github.com/InES-HPMM/linux-l4t/ repository. There are different branches for different versions of the underlying operating system. The OS is [Linux4Tegra](https://developer.nvidia.com/embedded/linux-tegra) from Nvidia, which is based on the Linux kernel 3.10. The _hdmi2csi/l4t-r23-1_ branch is a fork of the [tegra-l4t-r23.1 tag](http://nv-tegra.nvidia.com/gitweb/?p=linux-3.10.git;a=commit;h=cdddc523aafea574cd2d83d6f3455ae403b27354) by Nvidia with custom drivers for the TC358840 HDMI-to-CSI bridge chip on top. There is also a branch for the newest Release R24.1 and a development branch for new driver features. 
 
 #### Features
 The supported features vary based on the branch:
@@ -20,7 +20,7 @@ The supported features vary based on the branch:
 | [hdmi2csi/l4t-r23-1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1) | R23.1 | Yes | 1080p60 | No | Fixed | In development |
 | [hdmi2csi/l4t-r23-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1-dev-4K) | R23.1 | No | 2160p15 | Yes | Fixed | In development |
 | [hdmi2csi/l4t-r24-1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1) | R24.1 | Yes | 1080p60 | No | Fixed | In development |
-| **[hdmi2csi/l4t-r24-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1-dev-4K)** CURRENT DEV BRANCH | R24.1 | No | 2160p30 | Yes | Fixed | In development |
+| **[hdmi2csi/l4t-r24-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1-dev-4K)** | R24.1 | No | 2160p30 | Yes | Fixed | In development |
 
 #### Structure
 The drivers are written in the [Video4Linux2 (V4L2)](https://linuxtv.org/downloads/v4l-dvb-apis/) framework and have full device tree support.
