@@ -1,5 +1,6 @@
 ### Current state of support for io-modes
 As of commit https://github.com/InES-HPMM/linux-l4t/commit/75f0f45e02cffb6e02b7e6fcf1f2757a9b0cafa2
+
 The _v4l2src_ GStreamer plugin offers different methods for pushing buffers through a pipeline. A user can choose the mode by setting the `io-mode` property. The variants are (as of Gst 1.8.0):
 * 1 - Read/Write: Copy buffers when passing between elements
 * 2 - MMAP: Memory mapping, allocated by Kernel
