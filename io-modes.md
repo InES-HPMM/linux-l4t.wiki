@@ -27,14 +27,17 @@ The current state of L4T R24.1 and the drivers allows the following scenarios:
 ### Examples
 Pipelines:
 
+* Userptr xvimagesink
 ```shell
 gst-launch-1.0 v4l2src io-mode=3 device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! xvimagesink
 ```
 
+* MMAP hardware-accelerated
 ```shell
 gst-launch-1.0 v4l2src io-mode=2 device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=3840, height=2160, framerate=30/1, format=I420' ! nvoverlaysink sync=false
 ```
 
+* MMAP hardware scale workaround & xvimagesink
 ```shell
 gst-launch-1.0 v4l2src io-mode=2 device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=3840, height=2160, framerate=30/1, format=I420' ! nvvidconv ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=I420' ! xvimagesink sync=false
 ```
