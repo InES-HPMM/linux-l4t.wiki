@@ -137,3 +137,5 @@ The high framerates can currently only be achieved with the nvidia-accelerated p
 For other paths (i.e. to xvimagesink or to a custom appsink) it is necessary to use a different io-mode, like _Userptr_. Development of Userptr (and Dmabuf) modes are the next planned development step. Although they can currently be used with the method described in [[changes to GStreamer|BuildGStreamer]], this is a workaround and should not be necessary.
 
 Also the drivers in the dev-branches will be rewritten to be better maintainable.
+
+The current state of support for io-modes is described in [[Support for io-modes|io-modes]].
