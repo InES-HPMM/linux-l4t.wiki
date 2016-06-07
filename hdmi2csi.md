@@ -112,12 +112,13 @@ sudo su
 ./jetson_clocks_max.sh
 ./max_perf.sh
 ```
-
+#### MMAP mode and hardware-accelerated path
 Capture 2160p30 and display it on the HDMI display:
 ```shell
 gst-launch-1.0 v4l2src device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=3840, height=2160, framerate=30/1, format=I420' ! nvoverlaysink sync=false
 ```
 
+#### Userptr/Dmabuf mode
 Alternatively you can use the Userptr or Dmabuf mode, but only when the output is `xvimagesink`. For this to work, first apply these [[changes to GStreamer|BuildGStreamer]].
 ```shell
 gst-launch-1.0 v4l2src io-mode=4 device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! xvimagesink sync=false
@@ -129,6 +130,6 @@ gst-launch-1.0 v4l2src io-mode=3 device=/dev/video0 do-timestamp=true ! 'video/x
 # Further Development
 The high framerates can currently only be achieved with the nvidia-accelerated path _(memory:NVMM), nvvidconv, nvoverlaysink_. The v4l2src is delivering buffers in the _MMAP_ io-mode.
 
-For other paths (i.e. to xvimagesink or to a custom appsink) it is necessary to use a different io-mode, like _Userptr_. Development of Userptr (and Dmabuf) modes are the next planned development step.
+For other paths (i.e. to xvimagesink or to a custom appsink) it is necessary to use a different io-mode, like _Userptr_. Development of Userptr (and Dmabuf) modes are the next planned development step. Although they can currently be used with the method described in [[changes to GStreamer|BuildGStreamer]], this is a workaround and should not be necessary.
 
 Also the drivers in the dev-branches will be rewritten to be better maintainable.
