@@ -112,14 +112,18 @@ sudo su
 ./jetson_clocks_max.sh
 ./max_perf.sh
 ```
+
+Use one of the following two methods to capture 2160p30 video on the HDMI-input and display it on the HDMI output.
 #### MMAP mode and hardware-accelerated path
-Capture 2160p30 and display it on the HDMI display:
+This method is based on the (slow) method of MMAP for passing buffers through the pipeline. The advantage of using MMAP is that we can use the hardware-accelerated path with the Nvidia video convert/scaler `nvvidconv` in the video memory `memory:NVMM` and write directly on top of the video buffer `nvoverlaysink`.
 ```shell
 gst-launch-1.0 v4l2src device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=3840, height=2160, framerate=30/1, format=I420' ! nvoverlaysink sync=false
+
+# io-mode=2 is the default
 ```
 
 #### Userptr/Dmabuf mode
-Alternatively you can use the Userptr or Dmabuf mode, but only when the output is `xvimagesink`. For this to work, first apply these [[changes to GStreamer|BuildGStreamer]].
+Alternatively you can use the _Userptr_ or _Dmabuf_ mode for passing buffers, but only when the display sink is `xvimagesink`. For this to work, first apply these [[changes to GStreamer|BuildGStreamer]]. This method can also be used to write to a openGL display sink.
 ```shell
 gst-launch-1.0 v4l2src io-mode=4 device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! xvimagesink sync=false
 
