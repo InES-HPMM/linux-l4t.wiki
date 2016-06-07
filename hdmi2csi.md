@@ -20,7 +20,7 @@ The supported features vary based on the branch:
 | [hdmi2csi/l4t-r23-1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1) | R23.1 | Yes | 1080p60 | No | Fixed | In development |
 | [hdmi2csi/l4t-r23-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1-dev-4K) | R23.1 | No | 2160p15 | Yes | Fixed | In development |
 | [hdmi2csi/l4t-r24-1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1) | R24.1 | Yes | 1080p60 | No | Fixed | In development |
-| [hdmi2csi/l4t-r24-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1-dev-4K) | R24.1 | No | 2160p30 | Yes | Fixed | In development |
+| **[hdmi2csi/l4t-r24-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1-dev-4K)** CURRENT DEV BRANCH | R24.1 | No | 2160p30 | Yes | Fixed | In development |
 
 #### Structure
 The drivers are written in the [Video4Linux2 (V4L2)](https://linuxtv.org/downloads/v4l-dvb-apis/) framework and have full device tree support.
