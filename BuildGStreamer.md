@@ -1,5 +1,5 @@
 ## Build GStreamer manually
-In order to use the `Userptr` and `Dmabuf` modes of buffer passing, we need to modify the `v4l2src` plugin. Therefore it is required to build GStreamer 1.8.0 and all its plugins by hand.
+In order to use the `Userptr` and `Dmabuf` modes of buffer passing, we need to modify the `v4l2src` plugin. Therefore it is required to build GStreamer 1.8.0 and all its plugins by hand. The default GStreamer 1.2.4 can not be used.
 
 This process is described for the TX1 in the _L4T_Tegra_X1_Multimedia_User_Guide_Release_24.1.pdf_ on page 22 `Build GStreamer manually`.
 
