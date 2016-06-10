@@ -18,7 +18,7 @@ The current state of L4T R24.1 and the drivers allows the following scenarios:
 | ------------------------------------- | --------------- | ---------------- | ------------------- | --------------- |
 |                                       | (GSt 1.2.4) | (GSt 1.2.4) | (GSt 1.8.0) | (GSt 1.8.0) |
 | **xvimagesink**                           | 30fps 100%CPU |   20fps 70%CPU | **(*) 30fps 30%CPU** | **(*) 20 or 30fps 100%CPU  some missed buffers** | 
-| **videoconvert & nvoverlaysink** |  Not supported | 6 fps 180%CPU | (*) Black Screen 200%CPU | (*) 6fps 180%CPU |
+| **videoconvert & nvoverlaysink** |  Not supported | 6 fps 180%CPU | (*) 30fps 50%CPU needs additional Patch, see below | (*) 6fps 180%CPU |
 | **nvvidconv & nvoverlaysink (with NVMM)**    |  26 fps 80%CPU | **30 fps 80%CPU** | Error | Error |
 | **nvvidconv(NVMM) & nvvidconv & xvimagesink** |  18fps 85%CPU | 20fps 80%CPU | Error | Error |
 
