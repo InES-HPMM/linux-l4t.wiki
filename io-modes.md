@@ -14,8 +14,9 @@ To improve execution speed of a Video Processing pipeline, it is desired to redu
 The current state of L4T R24.1 and the drivers allows the following scenarios:
 (Default is GSt 1.2.4. But in situations with (*) GSt 1.8.0 was used.)
 
-|                                       | R/W (GSt 1.2.4) | MMAP (GSt 1.2.4) | Userptr (GSt 1.8.0) | Dmabuf (GSt 1.8.0) |
-| ------------------------------------- | ------ | -------- | ---------- | ---------- |
+|                                       | R/W | MMAP | Userptr | Dmabuf |
+| ------------------------------------- | --------------- | ---------------- | ------------------- | --------------- |
+|                                       | (GSt 1.2.4) | (GSt 1.2.4) | (GSt 1.8.0) | (GSt 1.8.0) |
 | **xvimagesink**                           | 30fps 100%CPU |   20fps 70%CPU | **(*) 30fps 30%CPU** | **(*) 20 or 30fps 100%CPU  some missed buffers** | 
 | **videoconvert & nvoverlaysink** |  Not supported | 6 fps 180%CPU | (*) Black Screen 200%CPU | (*) 6fps 180%CPU |
 | **nvvidconv & nvoverlaysink (with NVMM)**    |  26 fps 80%CPU | **30 fps 80%CPU** | Error | Error |
