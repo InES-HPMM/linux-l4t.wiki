@@ -59,7 +59,7 @@ In order to use the `videoconvert` element with the `Userptr` mode on the TX1, t
      if (gst_query_get_n_allocation_params (query) > 0)
        gst_query_parse_nth_allocation_param (query, 0, &allocator, &params);
 ```
-With this patch, we can use `videoconvert` as follows:
+With this patch, we can use `videoconvert` as follows and get 30 FPS at 2160p resolution:
 ```shell
 # videoconvert -> xvimagesink
 gst-launch-1.0 v4l2src io-mode=3 ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=I420' ! xvimagesink sync=false -vvv
