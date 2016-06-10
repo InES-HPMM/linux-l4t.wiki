@@ -21,7 +21,7 @@ The current state of L4T R24.1 and the drivers allows the following scenarios:
 | **nvvidconv & nvoverlaysink (with NVMM)**    |  26 fps 80%CPU | **30 fps 80%CPU** | Error | Error |
 | **nvvidconv(NVMM) & nvvidconv & xvimagesink** |  18fps 85%CPU | 20fps 80%CPU | Error | Error |
 
-(*) In order to use these modes, this patch needs to be applied to _GStreamer Plugins Good_ (1.8.0/1.6.0): 
+(*) In order to use these modes, this patch needs to be applied to _GStreamer Plugins Good_ (1.8.0): 
 [[changes to GStreamer|BuildGStreamer]]
 
 ### Examples
