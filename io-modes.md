@@ -43,6 +43,30 @@ gst-launch-1.0 v4l2src io-mode=2 device=/dev/video0 do-timestamp=true ! 'video/x
 gst-launch-1.0 v4l2src io-mode=2 device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=3840, height=2160, framerate=30/1, format=I420' ! nvvidconv ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=I420' ! xvimagesink sync=false
 ```
 
+### Using videoconvert with Userptr
+In order to use the `videoconvert` element with the `Userptr` mode on the TX1, the memory alignment needs to be adapted to 64 Bytes. The following patch can be applied to _GStreamer-Plugins-Base (1.8.0)_:
+```diff
+--- gstvideofilter_ORIG.c   2016-06-09 08:03:54.403918724 +0000
++++ ./gst-plugins-base-1.8.0/gst-libs/gst/video/gstvideofilter.c    2016-06-09 07:47:24.284560434 +0000
+@@ -82,7 +82,8 @@
+   if (gst_query_get_n_allocation_pools (query) == 0) {
+     GstStructure *structure;
+     GstAllocator *allocator = NULL;
+-    GstAllocationParams params = { 0, 15, 0, 0, };
++//    GstAllocationParams params = { 0, 15, 0, 0, };
++    GstAllocationParams params = { 0, 63, 0, 0, };
+
+     if (gst_query_get_n_allocation_params (query) > 0)
+       gst_query_parse_nth_allocation_param (query, 0, &allocator, &params);
+```
+With this patch, we can use `videoconvert` as follows:
+```shell
+# videoconvert -> xvimagesink
+gst-launch-1.0 v4l2src io-mode=3 ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=I420' ! xvimagesink sync=false -vvv
+# videoconvert -> nvoverlaysink
+gst-launch-1.0 v4l2src io-mode=3 ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! videoconvert ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=I420' ! nvoverlaysink sync=false -vvv
+```
+
 ### References 
 * [1 - Presentation on Hardware accelerated video streaming with V4L2](http://events.linuxfoundation.org/sites/events/files/slides/slides_4.pdf)
 * [2- Presentation on using DMABUF on embedded systems and GStreamer](http://events.linuxfoundation.org/sites/events/files/slides/ELCE-DMABUF.pdf)
