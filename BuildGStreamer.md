@@ -25,9 +25,9 @@ To enable the Userptr and Dmabuf modes, apply the following patch before buildin
 ```
 
 #### Using the manually built GStreamer version
-When executing a GStreamer pipeline that should use the manually built version of GStreamer, export the following environment variables first:
+When executing a GStreamer pipeline that should use the manually built version of GStreamer, export the following environment variables first (replace `YOURPATH` with your path to the GStreamer build):
 ```shell
 export LD_LIBRARY_PATH=/YOURPATH/gst_1.8.0/out/lib/
-export PATH=/home/ubuntu/build/gst_1.8.0/out/bin/:$PATH
+export PATH=/YOURPATH/gst_1.8.0/out/bin/:$PATH
 export GST_PLUGIN_PATH=$LD_LIBRARY_PATH
 ```
