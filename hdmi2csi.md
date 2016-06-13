@@ -8,6 +8,7 @@
 
 ----
 
+### Introduction
 The High-Performance Multimedia Group has developed a High Definition Multimedia Interface (HDMI®) to MIPI®Camera Serial Interface Type 2 (CSI-2) converter module (HDMI2CSI) as a plug in to the [NVIDIA Jetson TX1 development kit](http://www.nvidia.com/object/jetson-tx1-dev-kit.html).
 
 The HDMI2CSI module supports 4K video resolution for next-generation embedded Ultra High Definition video applications. The HDMI2CSI module offers two 4K/2K HDMI video and audio streams to be simultaneously converted in MIPI CSI-2 video and TDMI audio format that can be processed by the Jetson TX1 processor.
