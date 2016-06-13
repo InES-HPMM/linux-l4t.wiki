@@ -5,5 +5,5 @@
 ----
 #### HDMI2CSI
 * [Overview HDMI2CSI Module](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi)
-    * [Custom GStreamer](https://github.com/InES-HPMM/linux-l4t/wiki/BuildGStreamer)
-    * [io-modes](https://github.com/InES-HPMM/linux-l4t/wiki/io-modes)
+* [Custom GStreamer](https://github.com/InES-HPMM/linux-l4t/wiki/BuildGStreamer)
+* [io-modes](https://github.com/InES-HPMM/linux-l4t/wiki/io-modes)
