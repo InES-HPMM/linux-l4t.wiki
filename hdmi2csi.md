@@ -146,10 +146,10 @@ gst-launch-1.0 v4l2src io-mode=3 device=/dev/video0 do-timestamp=true ! 'video/x
 
 
 ## Future Development
-The high framerates can currently only be achieved with the nvidia-accelerated path _(memory:NVMM), nvvidconv, nvoverlaysink_. The v4l2src is delivering buffers in the _MMAP_ io-mode.
+The performance for achieving 2160p30 video capturing varies between the different methods of buffer passing. Also there are limitations for which elements can be used with certain modes (especially with the hardware accelerated video conversion `nvvidconv`). Furthermore _Userptr_ and _Dmabuf_ modes require specific versions of GSreamer and additional workarounds to function.
 
-For other paths (i.e. to xvimagesink or to a custom appsink) it is necessary to use a different io-mode, like _Userptr_. Development of Userptr (and Dmabuf) modes are the next planned development step. Although they can currently be used with the method described in [[changes to GStreamer|BuildGStreamer]], this is a workaround and should not be necessary.
+The next development step is to improve usability of the different modes and hopefully allow the use of `nvvidconv` with the better performing modes.
 
-Also the drivers in the dev-branches will be rewritten to be better maintainable.
+Also the drivers in the dev-branches will be rewritten to improve readability and maintainability.
 
 The current state of support for io-modes is described in [[Support for io-modes|io-modes]].
