@@ -125,7 +125,9 @@ sudo su
 
 Use one of the following two methods to capture 2160p30 video on the HDMI-input and display it on the HDMI output.
 #### MMAP mode and hardware-accelerated path
-This method is based on the (slow) method of MMAP for passing buffers through the pipeline. The advantage of using MMAP is that we can use the hardware-accelerated path with the Nvidia video convert/scaler `nvvidconv` in the video memory `memory:NVMM` and write directly on top of the video buffer `nvoverlaysink`.
+This method is based on the (slow) method of `MMAP` for passing buffers through the pipeline. The advantage of this method is that we can use the default GStreamer version 1.2.4. But this is not the best performing method in terms of CPU usage.
+
+This uses the MMAP io-mode (per default) and the hardware-accelerated path with the Nvidia video convert/scaler `nvvidconv` in the video memory `memory:NVMM` to write directly on top of the video buffer (using `nvoverlaysink`).
 ```shell
 gst-launch-1.0 v4l2src device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=3840, height=2160, framerate=30/1, format=I420' ! nvoverlaysink sync=false
 
@@ -133,7 +135,9 @@ gst-launch-1.0 v4l2src device=/dev/video0 do-timestamp=true ! 'video/x-raw, widt
 ```
 
 #### Userptr/Dmabuf mode
-Alternatively you can use the _Userptr_ or _Dmabuf_ mode for passing buffers, but only when the display sink is `xvimagesink`. For this to work, first apply these [[changes to GStreamer|BuildGStreamer]]. This method can also be used to write to a openGL display sink, but it is (currently) not possible to use the `nvvidconv` element with these modes.
+Alternatively we can use different modes of passing buffers through the pipeline (e.g. _Userptr_ or _Dmabuf_ mode). This method requires a newer version of GStreamer and some patches (see [[build GStreamer manually|BuildGStreamer]] for details). This method can also be used to write to a openGL display sink, and these methods can achieve better CPU performance than `MMAP`.
+
+Some example pipelines are:
 ```shell
 gst-launch-1.0 v4l2src io-mode=4 device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! xvimagesink sync=false
 
