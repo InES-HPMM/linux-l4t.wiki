@@ -1,4 +1,9 @@
 # The HDMI2CSI module
+
+* [Drivers](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi#drivers)
+
+
+
 The High-Performance Multimedia Group has developed a High Definition Multimedia Interface (HDMI®) to MIPI®Camera Serial Interface Type 2 (CSI-2) converter module (HDMI2CSI) as a plug in to the [NVIDIA Jetson TX1 development kit](http://www.nvidia.com/object/jetson-tx1-dev-kit.html).
 
 The HDMI2CSI module supports 4K video resolution for next-generation embedded Ultra High Definition video applications. The HDMI2CSI module offers two 4K/2K HDMI video and audio streams to be simultaneously converted in MIPI CSI-2 video and TDMI audio format that can be processed by the Jetson TX1 processor.
@@ -75,7 +80,7 @@ host1x {
 };
 ```
 
-# Compiling the kernel and drivers
+## Compiling the kernel and drivers
 In order to run the drivers, a Jetson TX1 development board is required. Ensure that it is flashed with the L4T version corresponding to the branch used (R23.1 or 24.1).
 
 It is necessary to replace the Kernel, Modules and device tree with those from this repository.
@@ -91,7 +96,7 @@ In the end the following files need to be replaced by our custom versions:
 * Kernel modules (most importantly tc358840.ko) (`make modules`)
 * Device Tree Blob tegra210-jetson-tx1-p2597-2180-a01-devkit-hdmi-4k.dtb (`make dtbs`)
 
-# Capturing HDMI video with the HDMI2CSI module
+## Capturing HDMI video with the HDMI2CSI module
 Make sure the subdevice driver is loaded:
 ```shell
 sudo modprobe tc358840
@@ -131,7 +136,7 @@ gst-launch-1.0 v4l2src io-mode=3 device=/dev/video0 do-timestamp=true ! 'video/x
 ```
 
 
-# Further Development
+## Further Development
 The high framerates can currently only be achieved with the nvidia-accelerated path _(memory:NVMM), nvvidconv, nvoverlaysink_. The v4l2src is delivering buffers in the _MMAP_ io-mode.
 
 For other paths (i.e. to xvimagesink or to a custom appsink) it is necessary to use a different io-mode, like _Userptr_. Development of Userptr (and Dmabuf) modes are the next planned development step. Although they can currently be used with the method described in [[changes to GStreamer|BuildGStreamer]], this is a workaround and should not be necessary.
