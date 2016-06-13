@@ -12,6 +12,7 @@ To improve execution speed of a Video Processing pipeline, it is desired to redu
 
 ### Current State
 The current state of **L4T R24.1** and the drivers allows the following scenarios:
+
 (Default is GSt 1.2.4. But in situations with (*) GSt 1.8.0 was used.)
 
 |                                       | R/W | MMAP | Userptr | Dmabuf |
