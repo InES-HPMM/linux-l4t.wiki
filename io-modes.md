@@ -11,7 +11,7 @@ The _v4l2src_ GStreamer plugin offers different methods for pushing buffers thro
 To improve execution speed of a Video Processing pipeline, it is desired to reduce the copying of buffers to a minimum, since this is an expensive CPU operation. The most difficult operation in this regard is passing buffers to a hardware-accelerated block (e.g. scaler) and getting them back into the pipeline. Presentation [2] shows that when using MMAP, there is a copy operation required when passing the buffers and one more copy when getting them back. Userptr is an improvement, since a copy is only required for getting the buffers back. Using Dmabuf is described as the optimal solution, since both passing and getting buffers back can be done without the need to copy.
 
 ### Current State
-The current state of *L4T R24.1* and the drivers allows the following scenarios:
+The current state of **L4T R24.1** and the drivers allows the following scenarios:
 (Default is GSt 1.2.4. But in situations with (*) GSt 1.8.0 was used.)
 
 |                                       | R/W | MMAP | Userptr | Dmabuf |
