@@ -1,7 +1,8 @@
 # The HDMI2CSI module
 
 * [Drivers](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi#drivers)
-
+* [Compiling](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi#compiling-the-kernel-and-drivers)
+* [Capturing Video](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi#capturing-hdmi-video-with-the-hdmi2csi-module)
 
 
 The High-Performance Multimedia Group has developed a High Definition Multimedia Interface (HDMI®) to MIPI®Camera Serial Interface Type 2 (CSI-2) converter module (HDMI2CSI) as a plug in to the [NVIDIA Jetson TX1 development kit](http://www.nvidia.com/object/jetson-tx1-dev-kit.html).
