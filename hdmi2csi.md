@@ -1,9 +1,12 @@
 # The HDMI2CSI module
 
+##### Quicklinks
 * [Drivers](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi#drivers)
 * [Compiling](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi#compiling-the-kernel-and-drivers)
 * [Capturing Video](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi#capturing-hdmi-video-with-the-hdmi2csi-module)
+* [Future Development](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi#future-development)
 
+----
 
 The High-Performance Multimedia Group has developed a High Definition Multimedia Interface (HDMI®) to MIPI®Camera Serial Interface Type 2 (CSI-2) converter module (HDMI2CSI) as a plug in to the [NVIDIA Jetson TX1 development kit](http://www.nvidia.com/object/jetson-tx1-dev-kit.html).
 
@@ -137,7 +140,7 @@ gst-launch-1.0 v4l2src io-mode=3 device=/dev/video0 do-timestamp=true ! 'video/x
 ```
 
 
-## Further Development
+## Future Development
 The high framerates can currently only be achieved with the nvidia-accelerated path _(memory:NVMM), nvvidconv, nvoverlaysink_. The v4l2src is delivering buffers in the _MMAP_ io-mode.
 
 For other paths (i.e. to xvimagesink or to a custom appsink) it is necessary to use a different io-mode, like _Userptr_. Development of Userptr (and Dmabuf) modes are the next planned development step. Although they can currently be used with the method described in [[changes to GStreamer|BuildGStreamer]], this is a workaround and should not be necessary.
