@@ -154,4 +154,4 @@ Also the drivers in the dev-branches will be rewritten to improve readability an
 
 The current state of support for io-modes is described in [[Support for io-modes|io-modes]].
 
-If you are interested in collaborating in improving the drivers, we are happy to test out changes you made to the code or talk about possible improvements. You can contact us via email to kamm@zhaw.ch.
+If you are interested in collaborating, we are happy to test out changes you made to the code or talk about possible improvements. You can contact us via email to kamm@zhaw.ch.
