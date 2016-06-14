@@ -141,8 +141,9 @@ Alternatively we can use different modes of passing buffers through the pipeline
 
 Some example pipelines are:
 ```shell
+#Dmabuf
 gst-launch-1.0 v4l2src io-mode=4 device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! xvimagesink sync=false
-
+#Userptr
 gst-launch-1.0 v4l2src io-mode=3 device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! xvimagesink sync=false
 ```
 
