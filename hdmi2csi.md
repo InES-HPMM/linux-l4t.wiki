@@ -101,6 +101,8 @@ In the end the following files need to be replaced by our custom versions:
 * Kernel modules (most importantly tc358840.ko) (`make modules`)
 * Device Tree Blob tegra210-jetson-tx1-p2597-2180-a01-devkit-hdmi-4k.dtb (`make dtbs`)
 
+Instead of replacing the original files, you can create a new entry in the _extlinux_ configuration file `/boot/extlinux/extlinux.conf` and choose between multiple kernels on boot.
+
 ## Capturing HDMI video with the HDMI2CSI module
 Make sure the subdevice driver is loaded:
 ```shell
