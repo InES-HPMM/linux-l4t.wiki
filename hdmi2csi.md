@@ -94,7 +94,7 @@ Create the kernel config file for the HDMI2CSI module: `make tegra21_hdmi2csi_de
 
 A good Wiki for compiling TX1 source code (currently on R23.1/23.2) is available at: http://developer.ridgerun.com/wiki/index.php?title=Compiling_Tegra_X1_source_code
 
-Note that for the L4T R23.1/23.2 releases the userspace is in 32bit, but the Kernel in 64bit. Therefore it seems to be necessary to compile the toolchains according to the instructions in the [Nvidia Documentation](http://developer.nvidia.com/embedded/dlc/l4t-documentation-24-1) (Getting Started -> Building the NVIDIA Kernel).
+Note that for the L4T R23.1/23.2 releases the userspace is in 32bit, but the Kernel in 64bit. Therefore it seems to be necessary to compile the toolchains according to the instructions in the [Nvidia Documentation](http://developer.nvidia.com/embedded/dlc/l4t-documentation-24-1) (Getting Started -> Building the NVIDIA Kernel). If you have problems with the toolchains, consult this [forum thread](https://devtalk.nvidia.com/default/topic/936880/jetson-tx1/jetson-tx1-24-1-release-need-help-with-complier-directions-can-not-complie/).
 
 In the end the following files need to be replaced by our custom versions:
 * Kernel Image (`make Image`)
