@@ -137,7 +137,7 @@ gst-launch-1.0 v4l2src device=/dev/video0 do-timestamp=true ! 'video/x-raw, widt
 ```
 
 #### Userptr/Dmabuf mode
-Alternatively we can use different modes of passing buffers through the pipeline (e.g. _Userptr_ or _Dmabuf_ mode). This method requires a newer version of GStreamer and some patches (see [[build GStreamer manually|BuildGStreamer]] for details). This method can also be used to write to a openGL display sink, and these methods can achieve better CPU performance than `MMAP`.
+Alternatively we can use different modes of passing buffers through the pipeline (e.g. _Userptr_ or _Dmabuf_ mode). This method requires a newer version of GStreamer and some patches (see [[build GStreamer manually|BuildGStreamer]] for details). This method can also be used to write to a openGL display sink, and these methods can achieve better CPU performance than `MMAP`. More information about the [io-modes is available here](https://github.com/InES-HPMM/linux-l4t/wiki/io-modes).
 
 Some example pipelines are:
 ```shell
