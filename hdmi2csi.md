@@ -113,7 +113,7 @@ The GStreamer framework is supported for video capturing.
 ### Capture 1080p60 with any (non-dev) branch
 The following command can be used to capture a HDMI input at 1080p60 plugged into the _HDMI-A_ input and display it on a display attached to the HDMI output:
 ```shell
-gst-launch-1.0 v4l2src ! 'video/x-raw, width=1920, height=1080, framerate=60/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=1920, height=1080, framerate=60/1, format=I420' ! nvoverlaysink sync=true
+gst-launch-1.0 v4l2src ! 'video/x-raw, width=1920, height=1080, framerate=60/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=1920, height=1080, framerate=60/1, format=I420' ! nvoverlaysink sync=false
 ```
 ### Capture 2160p30 with hdmi2csi/l4t-r24-1-dev-4K
 Capturing 2160p30 is currently only supported by the [hdmi2csi/l4t-r24-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1-dev-4K) dev branch. It is also necessary to set the TX1 to maximum performance by running the performance script: `jetson_clocks_max.sh` from the [Nvidia Documentation](http://developer.nvidia.com/embedded/dlc/l4t-documentation-24-1). There is also a script in the [Tegra Linux Driver Package R24.1 Release Notes PDF](http://developer.download.nvidia.com/embedded/L4T/r24_Release_v1.0/Docs/Tegra_Linux_Driver_Package_Release_Notes_R24.1.pdf?autho=1464348180_e6c0d91a235fa2f33b5022adae8d0dc3&file=Tegra_Linux_Driver_Package_Release_Notes_R24.1.pdf) in chapter 2.3 "Maximizing TX1 performance" which is similar.
@@ -133,7 +133,7 @@ This uses the MMAP io-mode (per default) and the hardware-accelerated path with 
 ```shell
 gst-launch-1.0 v4l2src device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=3840, height=2160, framerate=30/1, format=I420' ! nvoverlaysink sync=false
 
-# io-mode=2 is the default
+# io-mode=2 is the default for v4l2src (MMAP method for buffer passing)
 ```
 
 #### Userptr/Dmabuf mode
