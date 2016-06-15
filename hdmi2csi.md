@@ -137,9 +137,10 @@ This uses the MMAP io-mode (per default) and the hardware-accelerated path with 
 export DISPLAY=:0
 xrandr --output HDMI-0 --mode 3840x2160 --rate 30.0
 
+# Launch capture pipeline
 gst-launch-1.0 v4l2src device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=3840, height=2160, framerate=30/1, format=I420' ! nvoverlaysink sync=false
 
-# io-mode=2 is the default for v4l2src (MMAP method for buffer passing)
+## io-mode=2 is the default for v4l2src (MMAP method for buffer passing)
 ```
 
 #### Userptr/Dmabuf mode
