@@ -5,6 +5,7 @@
 * [Compiling](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi#compiling-the-kernel-and-drivers)
 * [Capturing Video](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi#capturing-hdmi-video-with-the-hdmi2csi-module)
 * [Future Development](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi#future-development)
+* [Tests](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi#tests)
 
 ----
 
@@ -165,3 +166,6 @@ Also the drivers in the dev-branches will be rewritten to improve readability an
 The current state of support for io-modes is described in [[Support for io-modes|io-modes]].
 
 If you are interested in collaborating, we are happy to test out changes you made to the code or talk about possible improvements. You can contact us via email to kamm@zhaw.ch.
+
+## Future Development
+Coming soon..
