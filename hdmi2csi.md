@@ -133,6 +133,10 @@ This method is based on the (slow) method of `MMAP` for passing buffers through 
 
 This uses the MMAP io-mode (per default) and the hardware-accelerated path with the Nvidia video convert/scaler `nvvidconv` in the video memory `memory:NVMM` to write directly on top of the video buffer (using `nvoverlaysink`).
 ```shell
+# Set display resolution to 2160p30 (if not automatically done)
+export DISPLAY=:0
+xrandr --output HDMI-0 --mode 3840x2160 --rate 30.0
+
 gst-launch-1.0 v4l2src device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=3840, height=2160, framerate=30/1, format=I420' ! nvoverlaysink sync=false
 
 # io-mode=2 is the default for v4l2src (MMAP method for buffer passing)
