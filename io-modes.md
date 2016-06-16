@@ -63,7 +63,7 @@ In order to use the `videoconvert` element with the `Userptr` mode on the TX1, t
 With this patch, we can use `videoconvert` as follows and get 30 FPS at 2160p resolution:
 ```shell
 # videoconvert -> xvimagesink
-gst-launch-1.0 v4l2src io-mode=3 ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=I420' ! xvimagesink sync=false -vvv
+gst-launch-1.0 v4l2src io-mode=3 ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! videoconvert ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=I420' ! xvimagesink sync=false -vvv
 # videoconvert -> nvoverlaysink
 gst-launch-1.0 v4l2src io-mode=3 ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! videoconvert ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=I420' ! nvoverlaysink sync=false -vvv
 ```
