@@ -62,6 +62,8 @@ export GST_PLUGIN_PATH=$LD_LIBRARY_PATH
 * Credentials
     * User: ubuntu
     * Pw: ubuntu
+
+
 * If you get this output from the `tegraflash.py`:
 ```shell
 ...
@@ -72,6 +74,8 @@ export GST_PLUGIN_PATH=$LD_LIBRARY_PATH
 Error: Return value 8
 Command tegrarcm --download ebt cboot.bin 0 0
 ```
-    * This means your TX1 is not connected via USB-micro to the host or it was not correctly set into Recovery mode
+-> This means your TX1 is not connected via USB-micro to the host or it was not correctly set into Recovery mode
+
+
 * HDMI-display connected to TX1 stays black after booting
     * The console output of the kernel while booting tries to read the EDID of the connected display. There is a bug with some displays, where this EDID read during booting leads to a kernel crash. If you use such a monitor, the only workaround is currently to disconnect it during boot and only connect it after Ubuntu has started.
