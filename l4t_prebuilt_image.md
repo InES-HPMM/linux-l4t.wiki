@@ -27,9 +27,9 @@ sha1sum -c tx1_hdmi2csi_l4t_r24_1_4K_dev_tegraflash.img.sha1sum
     ```
 * Change directory to your _Nvidia Jetson TX1 64-bit Driver Package_
 * `cd Linux_for_Tegra/bootloader`
-* Apply the image to your TX1:
+* Apply the image to your TX1 (replace `YOURPATH` with the path to where you downloaded the image):
 ```shell
-sudo ./tegraflash.py --bl cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --cmd "write APP tx1_backup.img"
+sudo ./tegraflash.py --bl cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --cmd "write APP YOURPATH/tx1_hdmi2csi_l4t_r24_1_4K_dev_tegraflash.img"
 ```
 * This process takes around 25 min and should finish with:
 ```shell
