@@ -3,8 +3,8 @@
 You can use our prebuilt Linux4Tegra image for the TX1 to skip the compiling of the L4T Image & drivers.
 
 ### Prerequisites
-* Download [Nvidia Jetson TX1 64-bit Driver Package](http://developer.nvidia.com/embedded/dlc/l4t-jetson-tx1-driver-package-24-1-64-bit) and unpack it
 * You need a host PC with Linux (e.g. Ubuntu 14.04 64bit) and a Nvidia Jetson TX1
+* Download [Nvidia Jetson TX1 64-bit Driver Package](http://developer.nvidia.com/embedded/dlc/l4t-jetson-tx1-driver-package-24-1-64-bit) to the host PC and unpack it
 * Connect the TX1 to your host PC via Micro-USB and enter the recovery mode on the TX1 (keep pressing the REC-button while quickly pressing RST)
     * On your host you should see a new Nvidia USB device:
     ```shell
