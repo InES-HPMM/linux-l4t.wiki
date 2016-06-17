@@ -159,7 +159,7 @@ gst-launch-1.0 v4l2src io-mode=3 device=/dev/video0 do-timestamp=true ! 'video/x
 
 
 ## Future Development
-The performance for achieving 2160p30 video capturing varies between the different methods of buffer passing. Also there are limitations for which elements can be used with certain modes (especially with the hardware accelerated video conversion `nvvidconv`). Furthermore _Userptr_ and _Dmabuf_ modes require specific versions of GSreamer and additional workarounds to function.
+The performance for achieving 2160p30 video capturing varies between the different methods of buffer passing. Also there are limitations for which elements can be used with certain modes (especially with the hardware accelerated video conversion `nvvidconv`). Furthermore _Userptr_ and _Dmabuf_ modes require specific versions of GStreamer and additional workarounds to function.
 
 The next development step is to improve usability of the different modes and hopefully allow the use of `nvvidconv` with the better performing modes.
 
