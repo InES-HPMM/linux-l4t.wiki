@@ -50,7 +50,7 @@ sudo ./tegraflash.py --bl cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --
         * 2: [hdmi-4k (R24.1 2160p)](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1-dev-4K) **(boots per default)**
         * 3: [hdmi-ad (R24.1 1080p)](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1) 
     * While booting the TX1 prints out messages from the different booting stages: U-Boot, Extlinux and finally the Kernel. Extlinux gives you a prompt to choose one of the three kernel, by default it boots 2: _hdmi-4k (R24.1 2160p)_. Note that currently the second input _HDMI-B_ which only supports 1080p can only be used with kernel 3. 
-    * To be able to choose the kernel, you need to connect to _UART0_ on connector J21 (see http://jetsonhacks.com/nvidia-jetson-tx1-j21-header-pinout/), which is a 115200 Baud 8N1 UART.
+    * To be able to choose the kernel, you need to connect a serial console to _UART0_ on connector J21 (see http://jetsonhacks.com/nvidia-jetson-tx1-j21-header-pinout/), which is a 115200 Baud 8N1 UART.
 * In order to use [advanced modes for passing buffers through the pipeline](https://github.com/InES-HPMM/linux-l4t/wiki/io-modes), you need to switch to a newer version of GStreamer (1.8.0) with some additional patches. This version is preinstalled and can be activated by setting these environment variables (this means you dont need to do this step: [Build GStreamer](https://github.com/InES-HPMM/linux-l4t/wiki/BuildGStreamer):
 ```shell
 export LD_LIBRARY_PATH=/home/ubuntu/build/gst_1.8.0/out/lib/
