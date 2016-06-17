@@ -31,22 +31,22 @@ sha1sum -c tx1_hdmi2csi_l4t_r24_1_4K_dev_tegraflash.img.sha1sum
 ```shell
 sudo ./tegraflash.py --bl cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --cmd "write APP tx1_backup.img"
 ```
-    * This process takes around 25 min and should finish with:
-    ```shell
+* This process takes around 25 min and should finish with:
+```shell
 ...
 [   1.6931 ] Writing partition
 [   1.6947 ] tegradevflash --write APP /YOURPATH/Linux_for_Tegra/bootloader/tx1_backup.img
 [   1.6962 ] Cboot version 00.01.0000
 [   2.5005 ] Writing partition APP with /YOURPATH/Linux_for_Tegra/bootloader/tx1_backup.img
 [   2.5013 ] [................................................] 100%
-[ 1389.8960 ] 
-    ```
+[ 1389.8960 ]
+```
 * Success! Now you can reboot your TX1 by pressing the _RST_ button
 
 ### Advanced
 * Choosing kernel: There are three kernels preinstalled: 
     * 1: Default L4T R24.1 (named primary kernel, but this is not the default)
-    * 2: [hdmi-4k (R24.1 2160p)](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1-dev-4K) (boots per default) 
+    * 2: [hdmi-4k (R24.1 2160p)](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1-dev-4K) **(boots per default)**
     * 3: [hdmi-ad (R24.1 1080p)](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1) 
     * While booting the TX1 prints out messages from the different booting stages: U-Boot, Extlinux and finally the Kernel. Extlinux gives you a prompt to choose one of the three kernel, by default it boots 2: _hdmi-4k (R24.1 2160p)_. Note that currently the second input _HDMI-B_ which only supports 1080p can only be used with kernel 3.
 * In order to use [advanced modes for passing buffers through the pipeline](https://github.com/InES-HPMM/linux-l4t/wiki/io-modes), you need to switch to a newer version of GStreamer (1.8.0) with some additional patches. This version is preinstalled and can be activated by setting these environment variables (this means you dont need to do this step: [Build GStreamer](https://github.com/InES-HPMM/linux-l4t/wiki/BuildGStreamer):
