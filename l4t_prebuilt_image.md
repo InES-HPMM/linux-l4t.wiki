@@ -1,6 +1,6 @@
 ## Prebuilt L4T Image
 
-You can use our prebuilt Linux4Tegra image for the TX1 to skip the compiling of the drivers.
+You can use our prebuilt Linux4Tegra image for the TX1 to skip the compiling of the L4T Image & drivers.
 
 ### Prerequisites
 * Download [Nvidia Jetson TX1 64-bit Driver Package](http://developer.nvidia.com/embedded/dlc/l4t-jetson-tx1-driver-package-24-1-64-bit) and unpack it
