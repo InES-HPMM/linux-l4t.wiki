@@ -14,7 +14,7 @@ Bus 001 Device 080: ID 0955:7721 NVidia Corp.
 ...
     ``` 
 
-### Howto apply the image to your TX1
+### Howto flash the image to your TX1
 * Download the [prebuilt image](https://drive.switch.ch/index.php/s/ZulXynWMcKAML0j)
     * Unzip the image (14GB): 
     ```shell
@@ -27,7 +27,7 @@ sha1sum -c tx1_hdmi2csi_l4t_r24_1_4K_dev_tegraflash.img.sha1sum
     ```
 * Change directory to your _Nvidia Jetson TX1 64-bit Driver Package_
 * `cd Linux_for_Tegra/bootloader`
-* Apply the image to your TX1 (replace `YOURPATH` with the path to where you downloaded the image):
+* Flash the image to your TX1 (replace `YOURPATH` with the path to where you downloaded the image):
 ```shell
 sudo ./tegraflash.py --bl cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --cmd "write APP YOURPATH/tx1_hdmi2csi_l4t_r24_1_4K_dev_tegraflash.img"
 ```
