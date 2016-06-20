@@ -107,3 +107,6 @@ $ xrandr
 $ export DISPLAY=:0
 $ xrandr --output HDMI-0 --mode 3840x2160 --rate 30.0
     ```
+
+* GStreamer Pipeline fails
+    * Currently there is a limitation concerning which io-modes can be used with certain GStreamer versions. The most basic way is to use the MMAP mode with GStreamer 1.2.4. This version of GStreamer is used per default, you can check the version with `gst-launch-1.0 --version`. The most basic example is described in https://github.com/InES-HPMM/linux-l4t/wiki/l4t_prebuilt_image#test_video_capturing
