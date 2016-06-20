@@ -88,8 +88,7 @@ host1x {
 
 ## Compiling the kernel and drivers
 In order to run the drivers, a Jetson TX1 development board is required. Ensure that it is flashed with the L4T version corresponding to the branch used (R23.1 or 24.1).
-
-If you don't want to compile the Kernel and drivers yourself, you can [[use our prebuilt image with L4T|l4t_prebuilt_image]].
+Instead of compiling the Kernel and drivers yourself, you can [[use our prebuilt image with L4T|l4t_prebuilt_image]].
 
 It is necessary to replace the Kernel, Modules and device tree with those from this repository.
 
