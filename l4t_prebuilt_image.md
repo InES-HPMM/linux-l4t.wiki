@@ -44,7 +44,7 @@ sudo ./tegraflash.py --bl cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --
 * Success! Now you can reboot your TX1 by pressing the _RST_ button
 
 ### Test video capturing
-Try by capturing a 2160p30 capable HDMI source and displaying it on a local HDMI display
+Test by capturing a 2160p30 capable HDMI source and displaying it on a local HDMI display
 * Connect a HDMI source capable of 2160p30 to HDMI-A input of the HDMI2CSI board
 * Connect a display to the HDMI output of the Nvidia TX1 Jetson board
 * Start the TX1, login via SSH or serial console or on the HDMI display
