@@ -45,7 +45,7 @@ sudo ./tegraflash.py --bl cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --
 
 ### Test video capturing
 Test by capturing a 2160p30 capable HDMI source and displaying it on a local HDMI display
-* Connect a HDMI source capable of 2160p30 to HDMI-A input of the HDMI2CSI board
+* Connect a HDMI source capable of 2160p30 to input _HDMI IN A_ of the HDMI2CSI board
 * Connect a display to the HDMI output of the Nvidia TX1 Jetson board
 * Start the TX1, login via SSH or serial console or on the HDMI display
 * Load the subdevice driver:
