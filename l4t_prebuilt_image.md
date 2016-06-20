@@ -43,6 +43,20 @@ sudo ./tegraflash.py --bl cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --
 ```
 * Success! Now you can reboot your TX1 by pressing the _RST_ button
 
+### Test video capturing
+Try by capturing a 2160p30 capable HDMI source and displaying it on a local HDMI display
+* Connect a HDMI source capable of 2160p30 to HDMI-A input of the HDMI2CSI board
+* Connect a display to the HDMI output of the Nvidia TX1 Jetson board
+* Start the TX1, login via SSH or serial console or on the HDMI display
+* Load the subdevice driver:
+```shell
+$ sudo modprobe tc358840
+```
+* Launch a GStreamer pipeline (using MMAP io-mode):
+```shell
+$ gst-launch-1.0 v4l2src ! 'video/x-raw, width=1920, height=1080, framerate=60/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=1920, height=1080, framerate=60/1, format=I420' ! nvoverlaysink sync=false
+```
+
 ### Advanced
 * Choosing kernel: There are three kernels preinstalled: 
     * Versions:
@@ -81,3 +95,15 @@ Command tegrarcm --download ebt cboot.bin 0 0
 
 * HDMI-display connected to TX1 stays black after booting
     * The console output of the kernel while booting tries to read the EDID of the connected display. There is a bug with some displays, where this EDID read during booting leads to a kernel crash. If you use such a monitor, the only workaround is currently to disconnect it during boot and only connect it after Ubuntu has started.
+
+* HDMI-display resolution is not as expected
+    * Inspect the possible resolutions:
+```shell
+$ export DISPLAY=:0
+$ xrandr
+```
+    * Set the resolution of the display to 2160p30:
+```shell
+$ export DISPLAY=:0
+$ xrandr --output HDMI-0 --mode 3840x2160 --rate 30.0
+```
