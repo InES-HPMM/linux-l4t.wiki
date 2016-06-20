@@ -98,12 +98,12 @@ Command tegrarcm --download ebt cboot.bin 0 0
 
 * HDMI-display resolution is not as expected
     * Inspect the possible resolutions:
-```shell
+    ```shell
 $ export DISPLAY=:0
 $ xrandr
-```
+    ```
     * Set the resolution of the display to 2160p30:
-```shell
+    ```shell
 $ export DISPLAY=:0
 $ xrandr --output HDMI-0 --mode 3840x2160 --rate 30.0
-```
+    ```
