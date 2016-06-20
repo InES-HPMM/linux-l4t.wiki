@@ -109,4 +109,5 @@ $ xrandr --output HDMI-0 --mode 3840x2160 --rate 30.0
     ```
 
 * GStreamer Pipeline fails
-    * Currently there is a limitation concerning which io-modes can be used with certain GStreamer versions. The most basic way is to use the MMAP mode with GStreamer 1.2.4. This version of GStreamer is used per default, you can check the version with `gst-launch-1.0 --version`. The most basic example is described in https://github.com/InES-HPMM/linux-l4t/wiki/l4t_prebuilt_image#test_video_capturing
+    * Currently there is a limitation concerning which io-modes can be used with certain GStreamer versions. The most basic way is to use the MMAP mode with GStreamer 1.2.4. This version of GStreamer is used per default, you can check the version with `gst-launch-1.0 --version`. The most basic example is described in [Video Capturing Test](https://github.com/InES-HPMM/linux-l4t/wiki/l4t_prebuilt_image#test-video-capturing).
+    * For more advanced io-modes a newer version of GStreamer is required, i.e. 1.8.0. The different modes for passing buffers through the pipeline are described in [io-modes](https://github.com/InES-HPMM/linux-l4t/wiki/io_modes)
