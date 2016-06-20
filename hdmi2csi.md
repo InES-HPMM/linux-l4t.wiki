@@ -31,7 +31,7 @@ The supported features vary based on the branch:
 | [hdmi2csi/l4t-r23-1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1) | R23.1 | Yes | A,B | 1080p60 | No | Fixed | In development |
 | [hdmi2csi/l4t-r23-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1-dev-4K) | R23.1 | No | A | 2160p15 | Yes | Fixed | In development |
 | [hdmi2csi/l4t-r24-1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1) | R24.1 | Yes | A,B | 1080p60 | No | Fixed | In development |
-| **[hdmi2csi/l4t-r24-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1-dev-4K)** | R24.1 | Yes | A | [2160p30](https://github.com/InES-HPMM/linux-l4t/wiki/io-modes) | Yes | Fixed | In development |
+| **[hdmi2csi/l4t-r24-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1-dev-4K)** | R24.1 | Yes | A (B can be used parallel from commit [a2b2fc9](https://github.com/InES-HPMM/linux-l4t/commit/a2b2fc94117be2974fae2919353f55f66e8174fb) | [2160p30](https://github.com/InES-HPMM/linux-l4t/wiki/io-modes) | Yes | Fixed | In development |
 
 #### Structure
 The drivers are written in the [Video4Linux2 (V4L2)](https://linuxtv.org/downloads/v4l-dvb-apis/) framework and have full device tree support.
