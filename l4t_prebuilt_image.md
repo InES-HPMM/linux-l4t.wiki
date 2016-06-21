@@ -18,18 +18,18 @@ Bus 001 Device 080: ID 0955:7721 NVidia Corp.
 * Download the [prebuilt image](https://drive.switch.ch/index.php/s/8aT3MDE5EYXhpEZ)
     * Unzip the image (14GB): 
     ```shell
-gunzip tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img.gz
+$ gunzip tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img.gz
     ```
     * Download the [SHA1 checksum](https://drive.switch.ch/index.php/s/rUTnGwbZSSjcAH6)
     * Check the checksum, should return `OK`:
     ```shell
-sha1sum -c tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img.sha1sum
+$ sha1sum -c tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img.sha1sum
     ```
 * Change directory to your _Nvidia Jetson TX1 64-bit Driver Package_
 * `cd Linux_for_Tegra/bootloader`
 * Flash the unzipped image to your TX1 (replace `YOURPATH` with the path to where you downloaded the image):
 ```shell
-sudo ./tegraflash.py --bl cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --cmd "write APP YOURPATH/tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img"
+$ sudo ./tegraflash.py --bl cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --cmd "write APP YOURPATH/tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img"
 ```
 * This process takes around 25 min and should finish with:
 ```shell
@@ -67,9 +67,9 @@ $ gst-launch-1.0 v4l2src ! 'video/x-raw, width=1920, height=1080, framerate=60/1
     * To be able to choose the kernel, you need to connect a serial console to _UART0_ on connector J21 (see http://jetsonhacks.com/nvidia-jetson-tx1-j21-header-pinout/), which is a 115200 Baud 8N1 UART.
 * In order to use [advanced modes for passing buffers through the pipeline](https://github.com/InES-HPMM/linux-l4t/wiki/io-modes), you need to switch to a newer version of GStreamer (1.8.0) with some additional patches. This version is preinstalled and can be activated by setting these environment variables (this means you dont need to do this step: [Build GStreamer](https://github.com/InES-HPMM/linux-l4t/wiki/BuildGStreamer):
 ```shell
-export LD_LIBRARY_PATH=/home/ubuntu/build/gst_1.8.0/out/lib/
-export PATH=/home/ubuntu/build/gst_1.8.0/out/bin/:$PATH
-export GST_PLUGIN_PATH=$LD_LIBRARY_PATH
+$ export LD_LIBRARY_PATH=/home/ubuntu/build/gst_1.8.0/out/lib/
+$ export PATH=/home/ubuntu/build/gst_1.8.0/out/bin/:$PATH
+$ export GST_PLUGIN_PATH=$LD_LIBRARY_PATH
 ```
 
 ----
