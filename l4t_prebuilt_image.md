@@ -1,6 +1,6 @@
 ## Prebuilt L4T Image
 
-You can use our prebuilt Linux4Tegra image for the TX1 to skip the compiling of the L4T Image & drivers.
+You can use our prebuilt Linux4Tegra image ([hdmi2csi/l4t-r24-1-dev-4K@a2b2fc9](https://github.com/InES-HPMM/linux-l4t/commit/a2b2fc94117be2974fae2919353f55f66e8174fb)) for the TX1 to skip the compiling of the L4T Image & drivers.
 
 ### Prerequisites
 * You need a host PC with Linux (e.g. Ubuntu 14.04 64bit) and a Nvidia Jetson TX1
@@ -15,29 +15,29 @@ Bus 001 Device 080: ID 0955:7721 NVidia Corp.
     ``` 
 
 ### Howto flash the image to your TX1
-* Download the [prebuilt image](https://drive.switch.ch/index.php/s/ZulXynWMcKAML0j)
+* Download the [prebuilt image](https://drive.switch.ch/index.php/s/8aT3MDE5EYXhpEZ)
     * Unzip the image (14GB): 
     ```shell
-gunzip tx1_hdmi2csi_l4t_r24_1_4K_dev_tegraflash.img.gz
+gunzip tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img.gz
     ```
-    * Download the [SHA1 checksum](https://drive.switch.ch/index.php/s/hySqUHJNMMpHZ2Q)
+    * Download the [SHA1 checksum](https://drive.switch.ch/index.php/s/rUTnGwbZSSjcAH6)
     * Check the checksum, should return `OK`:
     ```shell
-sha1sum -c tx1_hdmi2csi_l4t_r24_1_4K_dev_tegraflash.img.sha1sum
+sha1sum -c tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img.sha1sum
     ```
 * Change directory to your _Nvidia Jetson TX1 64-bit Driver Package_
 * `cd Linux_for_Tegra/bootloader`
-* Flash the image to your TX1 (replace `YOURPATH` with the path to where you downloaded the image):
+* Flash the unzipped image to your TX1 (replace `YOURPATH` with the path to where you downloaded the image):
 ```shell
-sudo ./tegraflash.py --bl cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --cmd "write APP YOURPATH/tx1_hdmi2csi_l4t_r24_1_4K_dev_tegraflash.img"
+sudo ./tegraflash.py --bl cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --cmd "write APP YOURPATH/tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img"
 ```
 * This process takes around 25 min and should finish with:
 ```shell
 ...
 [   1.6931 ] Writing partition
-[   1.6947 ] tegradevflash --write APP /YOURPATH/Linux_for_Tegra/bootloader/tx1_backup.img
+[   1.6947 ] tegradevflash --write APP /YOURPATH/Linux_for_Tegra/bootloader/tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img
 [   1.6962 ] Cboot version 00.01.0000
-[   2.5005 ] Writing partition APP with /YOURPATH/Linux_for_Tegra/bootloader/tx1_backup.img
+[   2.5005 ] Writing partition APP with /YOURPATH/Linux_for_Tegra/bootloader/tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img
 [   2.5013 ] [................................................] 100%
 [ 1389.8960 ]
 ```
