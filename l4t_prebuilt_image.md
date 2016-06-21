@@ -26,7 +26,7 @@ $ gunzip tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img.gz
 $ sha1sum -c tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img.sha1sum
     ```
 * Change directory to your _Nvidia Jetson TX1 64-bit Driver Package_
-* `cd Linux_for_Tegra/bootloader`
+* `$ cd Linux_for_Tegra/bootloader`
 * Flash the unzipped image to your TX1 (replace `YOURPATH` with the path to where you downloaded the image):
 ```shell
 $ sudo ./tegraflash.py --bl cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --cmd "write APP YOURPATH/tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img"
