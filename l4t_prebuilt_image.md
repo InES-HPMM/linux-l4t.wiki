@@ -29,7 +29,7 @@ $ sha1sum -c tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img.sha1sum
 * `$ cd Linux_for_Tegra/bootloader`
 * Flash the unzipped image to your TX1 (replace `YOURPATH` with the path to where you downloaded the image):
 ```shell
-$ sudo ./tegraflash.py --bl cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --cmd "write APP YOURPATH/tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img"
+$ sudo ./tegraflash.py --bl ./t210ref/cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --cmd "write APP YOURPATH/tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img"
 ```
 * This process takes around 25 min and should finish with:
 ```shell
