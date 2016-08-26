@@ -52,9 +52,9 @@ Test by capturing a 2160p30 capable HDMI source and displaying it on a local HDM
 ```shell
 $ sudo modprobe tc358840
 ```
-* Launch a GStreamer pipeline (using MMAP io-mode):
+* Launch a GStreamer pipeline for capturing 2160p30 (using MMAP io-mode):
 ```shell
-$ gst-launch-1.0 v4l2src ! 'video/x-raw, width=1920, height=1080, framerate=60/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=1920, height=1080, framerate=60/1, format=I420' ! nvoverlaysink sync=false
+$ gst-launch-1.0 v4l2src ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=3840, height=2160, framerate=30/1, format=I420' ! nvoverlaysink sync=false
 ```
 
 ### Advanced
