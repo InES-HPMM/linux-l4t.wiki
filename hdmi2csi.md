@@ -107,6 +107,20 @@ In the end the following files need to be replaced by our custom versions:
 
 Instead of replacing the original files, you can create a new entry in the _extlinux_ configuration file `/boot/extlinux/extlinux.conf` and choose between multiple kernels on boot.
 
+#### Replace / Install new kernel files
+For replacing the Kernel image, modules and device tree blob, the easiest way is to connect the TX1 to the host development PC via micro-USB. This requires: a micro-USB connection to the PC and a serial console to connect to J21 (example: http://elinux.org/Jetson/TX1_Serial_Console).
+
+* Restart the TX1  
+* On the serial console: interrupt in U-Boot  
+    * Enter the command 'ums 0 mmc 0'. 
+* The TX1 will then mount its filesystem to the host development PC 
+    * Replace the kernel Image (copy `arch/arm64/boot/Image` to the TX1 in `/boot/Image` (or call it differently if you want to use multiple extlinux configurations)
+    * Replace the DTB 
+    * Install the modules (using 'make modules_install` and the correct `INSTALL_MOD_PATH` environment variable to the TX1 mount path) 
+* After all is installed/replaced, you have to safely remove the USB device from the host PC (wait until all write operations are complete)
+* As soon as the animation in the serial console is spinning again, you can abort it with Ctrl+C 
+* Start the TX1 from U-Boot using `boot`
+
 ## Capturing HDMI video with the HDMI2CSI module
 Make sure the subdevice driver is loaded:
 ```shell
