@@ -112,10 +112,12 @@ For replacing the Kernel image, modules and device tree blob, the easiest way is
 
 * Restart the TX1  
 * On the serial console: interrupt in U-Boot  
-    * Enter the command 'ums 0 mmc 0'. 
-* The TX1 will then mount its filesystem to the host development PC 
+    * Enter the command `ums 0 mmc 0` 
+* The TX1 will then mount its filesystem to the host development PC (possibly you have to manually mount the file system on the host PC)
+* The TX1 should mount on the PC e.g. under `/media/USERNAME/1b25da0b-1e47-49bb-b5ea-ae284fddc80f` (example on Ubuntu14.04, the last string will differ based on the partitions of the TX1)
+* Copy/install the kernel files you built onto the TX1
     * Replace the kernel Image (copy `arch/arm64/boot/Image` to the TX1 in `/boot/Image` (or call it differently if you want to use multiple extlinux configurations)
-    * Replace the DTB 
+    * Replace the DTB (copy `arch/arm64/boot/dts/tegra210-jetson-tx1-p2597-2180-a01-devkit.dt` to the TX1 mount path and `/boot/tegra210-jetson-tx1-p2597-2180-a01-devkit-hdmi-4k.dtb`)
     * Install the modules (using 'make modules_install` and the correct `INSTALL_MOD_PATH` environment variable to the TX1 mount path) 
 * After all is installed/replaced, you have to safely remove the USB device from the host PC (wait until all write operations are complete)
 * As soon as the animation in the serial console is spinning again, you can abort it with Ctrl+C 
