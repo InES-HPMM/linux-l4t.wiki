@@ -114,6 +114,7 @@ After building is complete, the Kernel image, modules and device tree blob need 
 Hit any key to stop autoboot:  0
 Tegra210 (P2371-2180) #
 ```
+* Now we can use the UBoot command line interface http://www.denx.de/wiki/view/DULG/UBootCommandLineInterface
     * Enter the command `ums 0 mmc 0` 
 * The TX1 will then mount its filesystem to the host development PC (possibly you have to manually mount the file system on the host PC)
 * The TX1 should mount on the PC e.g. under `/media/USERNAME/1b25da0b-1e47-49bb-b5ea-ae284fddc80f` (example on Ubuntu14.04, the last string will differ based on the partitions of the TX1)
