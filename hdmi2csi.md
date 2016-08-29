@@ -128,6 +128,7 @@ Tegra210 (P2371-2180) #
 
 
 Instead of replacing the original files, you can create a new entry in the _extlinux_ configuration file `/boot/extlinux/extlinux.conf` and choose between multiple kernels on boot.
+Here you can define multiple configurations for kernel images, dtbs and kernel boot parameters. 
 
 ## Capturing HDMI video with the HDMI2CSI module
 Make sure the subdevice driver is loaded:
