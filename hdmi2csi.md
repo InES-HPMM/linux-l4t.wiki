@@ -121,7 +121,7 @@ For replacing the Kernel image, modules and device tree blob, the easiest way is
     * Install the modules (using 'make modules_install` and the correct `INSTALL_MOD_PATH` environment variable to the TX1 mount path) 
 * After all is installed/replaced, you have to safely remove the USB device from the host PC (wait until all write operations are complete)
 * As soon as the animation in the serial console is spinning again, you can abort it with Ctrl+C 
-* Start the TX1 from U-Boot using `boot`
+* Start the TX1 from serial console / U-Boot using command `boot`
 
 ## Capturing HDMI video with the HDMI2CSI module
 Make sure the subdevice driver is loaded:
