@@ -98,20 +98,22 @@ A good Wiki for compiling TX1 source code (currently on R23.1/23.2) is available
 
 Note that for the L4T R23.1/23.2 releases the user space is in 32bit, but the Kernel in 64bit. 
 
-With the newer release of L4T 24.1, both kernel and user sapce are 64bit. Therefore it seems to be necessary to compile the toolchains according to the instructions in the [Nvidia Documentation](http://developer.nvidia.com/embedded/dlc/l4t-documentation-24-1) (Getting Started -> Building the NVIDIA Kernel). If you have problems with the toolchains, consult this [forum thread](https://devtalk.nvidia.com/default/topic/936880/jetson-tx1/jetson-tx1-24-1-release-need-help-with-complier-directions-can-not-complie/).
+With the newer release of L4T 24.1, both kernel and user space are 64bit. Therefore it seems to be necessary to compile the toolchains according to the instructions in the [Nvidia Documentation](http://developer.nvidia.com/embedded/dlc/l4t-documentation-24-1) (Getting Started -> Building the NVIDIA Kernel). If you have problems with the toolchains, consult this [forum thread](https://devtalk.nvidia.com/default/topic/936880/jetson-tx1/jetson-tx1-24-1-release-need-help-with-complier-directions-can-not-complie/).
 
-In the end the following files need to be replaced by our custom versions:
+In the end the following files need to be built:
 * Kernel Image (`make Image`)
 * Kernel modules (most importantly tc358840.ko) (`make modules`)
 * Device Tree Blob tegra210-jetson-tx1-p2597-2180-a01-devkit-hdmi-4k.dtb (`make dtbs`)
 
-Instead of replacing the original files, you can create a new entry in the _extlinux_ configuration file `/boot/extlinux/extlinux.conf` and choose between multiple kernels on boot.
-
 #### Replace / Install new kernel files
-For replacing the Kernel image, modules and device tree blob, the easiest way is to connect the TX1 to the host development PC via micro-USB. This requires: a micro-USB connection to the PC and a serial console to connect to J21 (example: http://elinux.org/Jetson/TX1_Serial_Console).
+After building is complete, the Kernel image, modules and device tree blob need to be replaced on the TX1. The easiest way is to connect the TX1 to the host development PC via micro-USB. This requires: a micro-USB connection to the PC and a serial console to connect to J21 (example: http://elinux.org/Jetson/TX1_Serial_Console) for interfacing with U-Boot.
 
 * Restart the TX1  
-* On the serial console: interrupt in U-Boot  
+* On the serial console: Interrupt U-Boot (this means early on in the boot process hit any key. You should get a U-Boot console like:
+```
+Hit any key to stop autoboot:  0
+Tegra210 (P2371-2180) #
+```
     * Enter the command `ums 0 mmc 0` 
 * The TX1 will then mount its filesystem to the host development PC (possibly you have to manually mount the file system on the host PC)
 * The TX1 should mount on the PC e.g. under `/media/USERNAME/1b25da0b-1e47-49bb-b5ea-ae284fddc80f` (example on Ubuntu14.04, the last string will differ based on the partitions of the TX1)
@@ -122,6 +124,9 @@ For replacing the Kernel image, modules and device tree blob, the easiest way is
 * After all is installed/replaced, you have to safely remove the USB device from the host PC (wait until all write operations are complete)
 * As soon as the animation in the serial console is spinning again, you can abort it with Ctrl+C 
 * Start the TX1 from serial console / U-Boot using command `boot`
+
+
+Instead of replacing the original files, you can create a new entry in the _extlinux_ configuration file `/boot/extlinux/extlinux.conf` and choose between multiple kernels on boot.
 
 ## Capturing HDMI video with the HDMI2CSI module
 Make sure the subdevice driver is loaded:
