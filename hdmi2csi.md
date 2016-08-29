@@ -109,7 +109,7 @@ In the end the following files need to be built:
 After building is complete, the Kernel image, modules and device tree blob need to be replaced on the TX1. The easiest way is to connect the TX1 to the host development PC via micro-USB. This requires: a micro-USB connection to the PC and a serial console to connect to J21 (example: http://elinux.org/Jetson/TX1_Serial_Console) for interfacing with U-Boot.
 
 * Restart the TX1  
-* On the serial console: Interrupt U-Boot (this means early on in the boot process hit any key. You should get a U-Boot console like:
+* On the serial console: Interrupt U-Boot (this means early on in the boot process hit any key). You should get a U-Boot console like:
 ```
 Hit any key to stop autoboot:  0
 Tegra210 (P2371-2180) #
@@ -122,7 +122,7 @@ Tegra210 (P2371-2180) #
     * Replace the kernel Image (copy `arch/arm64/boot/Image` to the TX1 in `/boot/Image` (or call it differently if you want to use multiple extlinux configurations)
     * Replace the DTB (copy `arch/arm64/boot/dts/tegra210-jetson-tx1-p2597-2180-a01-devkit.dt` to the TX1 mount path and `/boot/tegra210-jetson-tx1-p2597-2180-a01-devkit-hdmi-4k.dtb`)
     * Install the modules (using 'make modules_install` and the correct `INSTALL_MOD_PATH` environment variable to the TX1 mount path) 
-* After all is installed/replaced, you have to safely remove the USB device from the host PC (wait until all write operations are complete)
+* After all is installed/replaced, you have to safely remove the USB device from the host PC (make sure all write operations are complete)
 * As soon as the animation in the serial console is spinning again, you can abort it with Ctrl+C 
 * Start the TX1 from serial console / U-Boot using command `boot`
 
