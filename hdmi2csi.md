@@ -33,6 +33,16 @@ The supported features vary based on the branch:
 | [hdmi2csi/l4t-r24-1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1) | R24.1 | Yes | A,B | 1080p60 | No | Fixed | In development |
 | **[hdmi2csi/l4t-r24-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1-dev-4K)** | R24.1 | Yes | A (B can be used parallel from commit [a2b2fc9](https://github.com/InES-HPMM/linux-l4t/commit/a2b2fc94117be2974fae2919353f55f66e8174fb) | [2160p30](https://github.com/InES-HPMM/linux-l4t/wiki/io-modes) | Yes | Fixed | In development |
 
+**Work In Progress: L4T R24.2.1**
+A first port of our drivers for L4T R24.2.1 is available, but it is still very much in development. We expect to solve most of these issues in the coming days. We have successfully tested HDMI capture of 3840x2160p30 on HDMI-A.
+Issues:
+* HDMI-Capturing on HDMI-B is temporarily disabled due to the init failing
+* Note that we are building the drivers on R24.2**.1** (not 24.2). Please use a compatible Root-FS (e.g. the Ubuntu16.04 coming with the new Jetpack 2.3**.1**)
+* Nvidia has introduced the driver for the TC358840 in 24.2, but we are not (yet) compatible with their implementation. We are still using the same interfaces (e.g. V4L2) as our implementation for L4T R24.1. Nvidia seems to currently only support max. 4 CSI lanes and capturing for 1080p60. Therefore we will wait until they support full 8 CSI lanes and capturing 2160p30 before possibly using their interfaces for the TC358840.
+  * If you are interested in the TC358840 implementation of NVidia, take a look at http://nv-tegra.nvidia.com/gitweb/?p=linux-3.10.git&a=search&h=4206e3f9c9b3a1757c36bb798ca751c09e2db8c5&st=commit&s=tc358840
+
+
+
 #### Structure
 The drivers are written in the [Video4Linux2 (V4L2)](https://linuxtv.org/downloads/v4l-dvb-apis/) framework and have full device tree support.
 
