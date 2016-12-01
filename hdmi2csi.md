@@ -47,7 +47,11 @@ If you would like to help with driver development, please contact us via email (
 * Nvidia has introduced the driver for the TC358840 in 24.2, but we are not (yet) compatible with their camera implementation. Nvidia seems to currently only support max. 4 CSI lanes and capturing for 1080p60. Therefore we will wait until they support full 8 CSI lanes and capturing 2160p30 before possibly using their interfaces for the TC358840.
   * It should still be possible to use the new Multimedia API with our new drivers. We will publish more information as soon as we have tested this.
   * If you are interested in the TC358840 implementation of NVidia, take a look at http://nv-tegra.nvidia.com/gitweb/?p=linux-3.10.git&a=search&h=4206e3f9c9b3a1757c36bb798ca751c09e2db8c5&st=commit&s=tc358840
-
+  * Note that the dt-bindings we use currently differ from those described by Nvidia.
+* Before building Image/modules/dtbs, activate in the kernel configuration:
+  * `CONFIG_VIDEO_TEGRA_VI2_AD=y` (in Device Drivers -> Multimedia Support -> V4L Platform devices)
+  * `CONFIG_SOC_CAMERA=y` (in Device Drivers -> Multimedia Support -> V4L Platform devices)
+  * `CONFIG_VIDEO_TC358840=m` (in Device Drivers -> Multimedia Support -> Encoders, decoders, sensors and other helper chips)
 
 
 #### Structure
