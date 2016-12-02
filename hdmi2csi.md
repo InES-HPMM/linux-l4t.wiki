@@ -47,7 +47,7 @@ Before building Image/modules/dtbs, make sure these options are activated in the
 
 If you would like to help with driver development, please contact us via email (kamm@zhaw.ch) or via this repository.
 ###### Issues:
-* HDMI-Capturing on HDMI-B is temporarily disabled due to the init failing --> [[Workaround Pinmux|workaround_pinmux_uboot]]
+* HDMI-Capturing on HDMI-B is temporarily disabled due to the init failing --> [Workaround Pinmux](https://github.com/InES-HPMM/linux-l4t/issues/1)
 * Note that we are building the drivers on R24.2**.1** (even newer than 24.2). Please use a compatible Root-FS (e.g. the Ubuntu16.04 coming with the new Jetpack 2.3**.1**)
 * Nvidia has introduced the driver for the TC358840 in 24.2, but we are not (yet) compatible with their camera implementation. Nvidia seems to currently only support max. 4 CSI lanes and capturing for 1080p60. Therefore we will wait until they support full 8 CSI lanes and capturing 2160p30 before possibly using their interfaces for the TC358840.
   * It should still be possible to use the new Multimedia API with our new drivers. We will publish more information as soon as we have tested this.
