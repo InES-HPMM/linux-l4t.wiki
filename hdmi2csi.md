@@ -42,7 +42,7 @@ A first port of our drivers for L4T R24.2.1 is available. We have successfully t
 
 Before building Image/modules/dtbs, make sure to load the correct kernel configuration for the hdmi2csi board: `make tegra21_hdmi2csi_defconfig`
 
-If you would like to help with driver development, please contact us via email (kamm@zhaw.ch) or via this repository.
+If you are interested in contributing to driver development, please contact us via email (kamm@zhaw.ch) or via this repository.
 ###### Issues:
 * HDMI-Capturing on HDMI-B is temporarily disabled due to the init failing --> [Workaround Pinmux](https://github.com/InES-HPMM/linux-l4t/issues/1)
 * Note that we are building the drivers on R24.2**.1** (even newer than 24.2). Please use a compatible Root-FS (e.g. the Ubuntu16.04 coming with the new Jetpack 2.3**.1**)
