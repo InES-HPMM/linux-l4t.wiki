@@ -21,7 +21,7 @@ More information about the hardware as well as contact information for ordering 
 Fig. 1:  The HDMI2CSI Board attached to the [Nvidia TX1 Evaluation Board](http://www.nvidia.com/object/jetson-tx1-dev-kit.html)
 
 ## Drivers
-The drivers to use the HDMI2CSI board are available in the https://github.com/InES-HPMM/linux-l4t/ repository. There are different branches for different versions of the underlying operating system. The OS is [Linux4Tegra](https://developer.nvidia.com/embedded/linux-tegra) from Nvidia, which is based on the Linux kernel 3.10. The different branches are forks of the original Linux by Nvidia with our custom drivers for the TC358840 HDMI-to-CSI bridge chip on top. There is also a branch for the newest Release R24.1 and a development branch for new driver features. 
+The drivers to use the HDMI2CSI board are available in the https://github.com/InES-HPMM/linux-l4t/ repository. There are different branches for different versions of the underlying operating system. The OS is [Linux4Tegra](https://developer.nvidia.com/embedded/linux-tegra) from Nvidia, which is based on the Linux kernel 3.10. The different branches are forks of the original Linux by Nvidia with our custom drivers for the TC358840 HDMI-to-CSI bridge chip on top. Currently we support L4T versions 24.1 and 24.2.1. All new development is done on 24.2.1.
 
 #### Features
 The supported features vary based on the branch:
@@ -34,17 +34,10 @@ The supported features vary based on the branch:
 Deprecated: [hdmi2cs/l4t-r23-1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1), [hdmi2cs/l4t-r23-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1-dev-4K), [hdmi2cs/l4t-r24-1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1) 
 
 #####Drivers for L4T R24.2.1 
-**Work In Progress!**
+The drivers have now been ported to L4T 24.2.1. 
 
-[hdmi2csi/l4t-r24-2.1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-2.1)
-
-A first port of our drivers for L4T R24.2.1 is available. We have successfully tested HDMI capture of 3840x2160p30 on HDMI-A, but it is still very much in development. We expect to solve most of the issues in the coming days. 
-
-Before building Image/modules/dtbs, make sure to load the correct kernel configuration for the hdmi2csi board: `make tegra21_hdmi2csi_defconfig`
-
-If you are interested in contributing to driver development, please contact us via email (kamm@zhaw.ch) or via this repository.
-###### Issues:
-* HDMI-Capturing on HDMI-B is temporarily disabled due to the init failing --> [Workaround Pinmux](https://github.com/InES-HPMM/linux-l4t/issues/1)
+Please note:
+* Changes in U-Boot require that the user replaces U-boot files --> [Workaround Pinmux](https://github.com/InES-HPMM/linux-l4t/issues/1)
 * Note that we are building the drivers on R24.2**.1** (even newer than 24.2). Please use a compatible Root-FS (e.g. the Ubuntu16.04 coming with the new Jetpack 2.3**.1**)
 * Nvidia has introduced the driver for the TC358840 in 24.2, but we are not (yet) compatible with their camera implementation. Nvidia seems to currently only support max. 4 CSI lanes and capturing for 1080p60. Therefore we will wait until they support full 8 CSI lanes and capturing 2160p30 before possibly using their interfaces for the TC358840.
   * It should still be possible to use the new Multimedia API with our new drivers. We will publish more information as soon as we have tested this.
@@ -57,7 +50,7 @@ Background information about the drivers and their structure is available at [[d
 
 ## Compiling the kernel and drivers
 ### Quickstart 
-To start quickly flash the TX1 with our[[prebuilt image with L4T|l4t_prebuilt_image]]
+To get started quickly, flash the TX1 with our [[prebuilt image with L4T|l4t_prebuilt_image]]
 Warning: Currently only available for L4T 24.1. The new 24.2.1 is coming soon.
 ### Custom Kernel Compilation
 Users with knowledge of Linux may want to compile the kernel from our sources. More information about compiling the kernel are available at [[Custom Kernel Compilation|customKernelCompilation]].
