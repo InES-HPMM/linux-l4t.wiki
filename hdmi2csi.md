@@ -40,10 +40,7 @@ The supported features vary based on the branch:
 
 A first port of our drivers for L4T R24.2.1 is available. We have successfully tested HDMI capture of 3840x2160p30 on HDMI-A, but it is still very much in development. We expect to solve most of the issues in the coming days. 
 
-Before building Image/modules/dtbs, make sure these options are activated in the kernel configuration:
-* `CONFIG_VIDEO_TEGRA_VI2_AD=y` (in Device Drivers -> Multimedia Support -> V4L Platform devices)
-* `CONFIG_SOC_CAMERA=y` (in Device Drivers -> Multimedia Support -> V4L Platform devices)
-* `CONFIG_VIDEO_TC358840=m` (in Device Drivers -> Multimedia Support -> Encoders, decoders, sensors and other helper chips)
+Before building Image/modules/dtbs, make sure to load the correct kernel configuration for the hdmi2csi board: `make tegra21_hdmi2csi_defconfig`
 
 If you would like to help with driver development, please contact us via email (kamm@zhaw.ch) or via this repository.
 ###### Issues:
