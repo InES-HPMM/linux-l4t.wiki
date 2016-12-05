@@ -26,12 +26,12 @@ The drivers to use the HDMI2CSI board are available in the https://github.com/In
 #### Features
 The supported features vary based on the branch:
 
-| **Branch** | **L4T Version** | **Dynamic Format Resolve** | **HDMI-In Ports** | **Max. Resolution** | **Development Branch** | **EDID** | **Audio** |
+| **Branch** | **L4T Version** | **Dynamic Format Resolve** | **HDMI-In Ports** | **Max. Resolution** | **Status** | **EDID** | **Audio** |
 | ---------- | --------------- | --------------- | -------------------------- | ------------------- | ---------------------- | -------- | --------- |
-| [hdmi2csi/l4t-r23-1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1) | R23.1 (Deprecated) | Yes | A,B | 1080p60 | No | Fixed | In development |
-| [hdmi2csi/l4t-r23-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1-dev-4K) | R23.1 (Deprecated)  | No | A | 2160p15 | Yes | Fixed | In development |
-| [hdmi2csi/l4t-r24-1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1) | R24.1 | Yes | A,B | 1080p60 | No | Fixed | In development |
-| **[hdmi2csi/l4t-r24-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1-dev-4K)** | R24.1 | Yes | A (B can be used parallel from commit [a2b2fc9](https://github.com/InES-HPMM/linux-l4t/commit/a2b2fc94117be2974fae2919353f55f66e8174fb) | [2160p30](https://github.com/InES-HPMM/linux-l4t/wiki/io-modes) | Yes | Fixed | In development |
+| **[hdmi2csi/l4t-r24-2.1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1-dev-4K)** | R24.2.1 | Yes | A and B (requires U-Boot modification, see [#1](https://github.com/InES-HPMM/linux-l4t/issues/1) | [2160p30](https://github.com/InES-HPMM/linux-l4t/wiki/io-modes) | Under active development | Fixed. Native: 2160p30, 1080p60 | Stereo Capture on HDMI In Port B with separate cable |
+| **[hdmi2csi/l4t-r24-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1-dev-4K)** | R24.1 | Yes | A (B can be used parallel from commit [a2b2fc9](https://github.com/InES-HPMM/linux-l4t/commit/a2b2fc94117be2974fae2919353f55f66e8174fb) | [2160p30](https://github.com/InES-HPMM/linux-l4t/wiki/io-modes) | Development stopped | Fixed (checksum error) | - |
+
+Deprecated: [hdmi2cs/l4t-r23-1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1), [hdmi2cs/l4t-r23-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1-dev-4K), [hdmi2cs/l4t-r24-1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1) 
 
 #####Drivers for L4T R24.2.1 
 **Work In Progress!**
