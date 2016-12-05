@@ -28,7 +28,7 @@ The supported features vary based on the branch:
 
 | **Branch** | **L4T Version** | **Dynamic Format Resolve** | **HDMI-In Ports** | **Max. Resolution** | **Status** | **EDID** | **Audio** |
 | ---------- | --------------- | --------------- | -------------------------- | ------------------- | ---------------------- | -------- | --------- |
-| **[hdmi2csi/l4t-r24-2.1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1-dev-4K)** | R24.2.1 | Yes | A and B (requires U-Boot modification, see [#1](https://github.com/InES-HPMM/linux-l4t/issues/1) | [2160p30](https://github.com/InES-HPMM/linux-l4t/wiki/io-modes) | Under active development | Fixed. Native: 2160p30, 1080p60 | Stereo Capture on HDMI In Port B with separate cable |
+| **[hdmi2csi/l4t-r24-2.1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1-dev-4K)** | R24.2.1 | Yes | A and B (requires U-Boot modification, see [#1](https://github.com/InES-HPMM/linux-l4t/issues/1) | [2160p30](https://github.com/InES-HPMM/linux-l4t/wiki/io-modes) | Under active development | Fixed. Native: 2160p30, 1080p50. Extended: 2160p30, 1080p60, 720p29.97/30, 1080p30, 1080p50, 1080p29.97/30.  | Stereo Capture on HDMI In Port B with separate cable |
 | **[hdmi2csi/l4t-r24-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1-dev-4K)** | R24.1 | Yes | A (B can be used parallel from commit [a2b2fc9](https://github.com/InES-HPMM/linux-l4t/commit/a2b2fc94117be2974fae2919353f55f66e8174fb) | [2160p30](https://github.com/InES-HPMM/linux-l4t/wiki/io-modes) | Development stopped | Fixed (checksum error) | - |
 
 Deprecated: [hdmi2cs/l4t-r23-1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1), [hdmi2cs/l4t-r23-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1-dev-4K), [hdmi2cs/l4t-r24-1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1) 
@@ -150,19 +150,36 @@ Instead of replacing the original files, you can create a new entry in the _extl
 Here you can define multiple configurations for kernel images, dtbs and kernel boot parameters. 
 
 ## Capturing HDMI video with the HDMI2CSI module
+### EDID / HDMI Source
+The hdmi2csi board acts as HDMI sink (with limited feature set). Every HDMI sink defines the formats (resolutions, timings,..) it supports in an EDID file. In our case the EDID (v1.3) is fixed and included in the tc358840 driver. 
+Currently these formats are enabled:
+* 16:9
+  * 3840x2160p30
+  * 1920x1080p24/25/30/50/60
+  * 1280x720p30
+* 64:27 ("21:9")
+  * 1920x1080p29.97/30/60
+  * 1280x720p29.97/30
+Tested Sources:
+* Nvidia Shield (1920x1080p60, 3840x2160p30)
+* WD Live TV (1920x1080p60)
+* GoPro Hero 4  (1920x1080p60)
+* QuantumData 780B (all enabled formats)
+
+### Load Driver
 Make sure the subdevice driver is loaded:
 ```shell
 sudo modprobe tc358840
 ```
 The GStreamer framework is supported for video capturing. 
 
-### Capture 1080p60 with any (non-dev) branch
+### Capture 1080p60 with any branch
 The following command can be used to capture a HDMI input at 1080p60 plugged into the _HDMI-A_ input and display it on a display attached to the HDMI output:
 ```shell
 gst-launch-1.0 v4l2src ! 'video/x-raw, width=1920, height=1080, framerate=60/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=1920, height=1080, framerate=60/1, format=I420' ! nvoverlaysink sync=false
 ```
-### Capture 2160p30 with hdmi2csi/l4t-r24-1-dev-4K
-Capturing 2160p30 is currently only supported by the [hdmi2csi/l4t-r24-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1-dev-4K) dev branch. It is also necessary to set the TX1 to maximum performance by running the performance script: `jetson_clocks_max.sh` from the [Nvidia Documentation](http://developer.nvidia.com/embedded/dlc/l4t-documentation-24-1). There is also a script in the [Tegra Linux Driver Package R24.1 Release Notes PDF](http://developer.download.nvidia.com/embedded/L4T/r24_Release_v1.0/Docs/Tegra_Linux_Driver_Package_Release_Notes_R24.1.pdf?autho=1464348180_e6c0d91a235fa2f33b5022adae8d0dc3&file=Tegra_Linux_Driver_Package_Release_Notes_R24.1.pdf) in chapter 2.3 "Maximizing TX1 performance" which is similar.
+### Capture 2160p30 with hdmi2csi/l4t-r24-1-dev-4K or hdmi2csi/l4t-r24-2.1
+Capturing 2160p30 is currently only supported by the [hdmi2csi/l4t-r24-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1-dev-4K) and hdmi2csi/l4t-r24-2.1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-2.1) dev branches. It is also necessary to set the TX1 to maximum performance by running the performance script: `jetson_clocks_max.sh` from the [Nvidia Documentation](http://developer.nvidia.com/embedded/dlc/l4t-documentation-24-1). There is a script in the [Tegra Linux Driver Package R24.1 Release Notes PDF](http://developer.download.nvidia.com/embedded/L4T/r24_Release_v1.0/Docs/Tegra_Linux_Driver_Package_Release_Notes_R24.1.pdf?autho=1464348180_e6c0d91a235fa2f33b5022adae8d0dc3&file=Tegra_Linux_Driver_Package_Release_Notes_R24.1.pdf) in chapter 2.3 "Maximizing TX1 performance" which is similar.
  * [jetson_clocks_max.sh](https://github.com/InES-HPMM/tx1-scripts/blob/master/jetson_clocks_max.sh)
  * [max_perf.sh](https://github.com/InES-HPMM/tx1-scripts/blob/master/max_perf.sh)
 ```shell
@@ -188,7 +205,7 @@ gst-launch-1.0 v4l2src device=/dev/video0 do-timestamp=true ! 'video/x-raw, widt
 ```
 
 #### Userptr/Dmabuf mode
-Alternatively we can use different modes of passing buffers through the pipeline (e.g. _Userptr_ or _Dmabuf_ mode). This method requires a newer version of GStreamer and some patches (see [[build GStreamer manually|BuildGStreamer]] for details). This method can also be used to write to a openGL display sink, and these methods can achieve better CPU performance than `MMAP`. More information about the [io-modes is available here](https://github.com/InES-HPMM/linux-l4t/wiki/io-modes).
+Alternatively we can use different modes of passing buffers through the pipeline (e.g. _Userptr_ or _Dmabuf_ mode). This method requires a current version of GStreamer (at least 1.6.0) and some patches (see [[build GStreamer manually|BuildGStreamer]] for details). This method can also be used to write to a openGL display sink, and these methods can achieve better CPU performance than `MMAP`. More information about the [io-modes is available here](https://github.com/InES-HPMM/linux-l4t/wiki/io-modes).
 
 Some example pipelines are:
 ```shell
