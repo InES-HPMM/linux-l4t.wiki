@@ -106,6 +106,10 @@ host1x {
 ```
 
 ## Compiling the kernel and drivers
+### Quickstart 
+To start quickly flash the TX1 with our[[prebuilt image with L4T|l4t_prebuilt_image]]
+Warning: Currently only available for L4T 24.1. The new 24.2.1 is coming soon.
+### Custom Kernel Compilation
 More information about compiling the kernel from the sources are available at [[Custom Kernel Compilation|customKernelCompilation]].
 
 ## Capturing HDMI video with the HDMI2CSI module
