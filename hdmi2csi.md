@@ -157,7 +157,7 @@ If you are interested in collaborating, we are happy to test out changes you mad
   ```
 v=0
 m=video 5000 RTP/AVP 33
-c=IN IP4 160.85.232.204
+c=IN IP4 192.168.0.2
 a=rtpmap:33 MP2T/90000
   ```
 
