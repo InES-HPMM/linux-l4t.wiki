@@ -134,5 +134,33 @@ The current state of support for io-modes is described in [[Support for io-modes
 
 If you are interested in collaborating, we are happy to test out changes you made to the code or talk about possible improvements. You can contact us via email to kamm@zhaw.ch.
 
-## Tests
-Coming soon..
+## Example Pipelines
+#### Capturing and Rendering
+* Capture 2160p30 on HDMI-In A and render on HDMI Display
+  * `gst-launch-1.0 v4l2src device=/dev/video0 ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=3840, height=2160, framerate=30/1, format=I420' ! nvoverlaysink sync=false`
+* Capture 1080p60 on HDMI-In B and render on HDMI Display
+  * `gst-launch-1.0 v4l2src device=/dev/video0 ! 'video/x-raw, width=1920, height=1080, framerate=60/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=1920, height=1080, framerate=60/1, format=I420' ! nvoverlaysink sync=false`
+* *Userptr* mode for buffer passing for improved performance (requires modifications to GStreamer)
+  * `gst-launch-1.0 v4l2src io-mode=3 device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! xvimagesink sync=false`
+* *Dmabuf* mode for buffer passing for improved performance (requires modifications to GStreamer)
+  * `gst-launch-1.0 v4l2src io-mode=4 device=/dev/video0 do-timestamp=true ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! xvimagesink sync=false`
+
+#### Video Processing on GPU
+* Use GPU plugin for video processing `nvivafilter`
+  * `gst-launch-1.0 v4l2src device=/dev/video0 ! 'video/x-raw, width=3840, height=2160, format=UYVY, framerate=30/1' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=3840, height=2160, format=NV12' ! nvtee ! nvivafilter cuda-process=true pre-process=true post-process=true customer-lib-name="libnvsample_cudaprocess.so" ! 'video/x-raw(memory:NVMM), format=(string)NV12' ! nvoverlaysink display-id=0 -e`
+
+#### Streaming
+* Stream RTP (H.265 encoded) <- warning: H.265 encoder has some problems with 2160p30
+  * `gst-launch-1.0 v4l2src ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), format=I420' ! queue ! omxh265enc bitrate=2000000 ! 'video/x-h265, stream-format=(string)byte-stream' ! h265parse ! mpegtsmux ! rtpmp2tpay ! udpsink port=5000 async=false sync=false host=192.168.0.1`
+  * Change `host=...` to the IP of the receiver
+  * On the receiver create a file `mpeg_ts.sdp` and open it with VLC:
+  ```
+v=0
+m=video 5000 RTP/AVP 33
+c=IN IP4 160.85.232.204
+a=rtpmap:33 MP2T/90000
+  ```
+
+#### Recording
+* Save to disk (H.264 encoded)
+  * `gst-launch-1.0 v4l2src ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), format=I420' ! queue ! omxh264enc bitrate=8000000 ! h264parse ! matroskamux ! filesink location=test_4k_h264.mkv -e`
