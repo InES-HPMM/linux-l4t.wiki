@@ -1,6 +1,18 @@
 ## Prebuilt L4T Image
 
-You can use our prebuilt Linux4Tegra (r24.2.1) image ([hdmi2csi/l4t-r24-12.1@dd13899](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-2.1)) for the TX1 to skip the compiling of the L4T Image & drivers.
+You can use our prebuilt Linux4Tegra (r24.2.1) image (based on [hdmi2csi/l4t-r24-12.1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-2.1)@[dd13899](https://github.com/InES-HPMM/linux-l4t/commit/dd13899da4e5673624c9bd619e5524d22b321e7c)) for the TX1 to skip the compiling of the Linux driver kernel. 
+
+The prebuilt image contains:
+* APP partition:
+  * Kernel 
+    * based on Nvidia 3.10.96 for L4T 24.2.1
+    * including our custom drivers for tc358840 and the tegra_vi2
+  * DeviceTree 
+    * including tc358840 configuration
+  * Root File System 
+    * default L4T 24.2.1 based on Ubuntu 16.04
+* EBT parition:
+  * U-Boot with modified pinmux config ([#1](https://github.com/InES-HPMM/linux-l4t/issues/1))
 
 ### Prerequisites
 * You need a host PC with Linux (e.g. Ubuntu 14.04 64bit) and a Nvidia Jetson TX1
