@@ -2,8 +2,6 @@
 
 You can use our prebuilt Linux4Tegra (r24.2.1) image ([hdmi2csi/l4t-r24-12.1@dd13899](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-2.1)) for the TX1 to skip the compiling of the L4T Image & drivers.
 
-*(Deprecated: [[Prebuilt Image for L4T 24.1|l4t_prebuilt_image_24_1]])*
-
 ### Prerequisites
 * You need a host PC with Linux (e.g. Ubuntu 14.04 64bit) and a Nvidia Jetson TX1
 * Download [Nvidia Jetson TX1 64-bit Driver Package](https://developer.nvidia.com/embedded/dlc/l4t-jetson-tx1-driver-package-24-2-1) to the host PC and unpack it (**new version for 24.2.1**)
@@ -140,3 +138,7 @@ $ xrandr --output HDMI-0 --mode 3840x2160 --rate 30.0
 * GStreamer Pipeline fails
     * Currently there is a limitation concerning which io-modes can be used with certain GStreamer versions. The most basic way is to use the MMAP mode with GStreamer 1.2.4. This version of GStreamer is used per default, you can check the version with `gst-launch-1.0 --version`. The most basic example is described in [Video Capturing Test](https://github.com/InES-HPMM/linux-l4t/wiki/l4t_prebuilt_image#test-video-capturing).
     * For more advanced io-modes a newer version of GStreamer is required, i.e. 1.8.0. The different modes for passing buffers through the pipeline are described in [io-modes](https://github.com/InES-HPMM/linux-l4t/wiki/io-modes)
+
+----
+
+*(The old, deprecated image for L4T 24.1 is available: [[Prebuilt Image for L4T 24.1|l4t_prebuilt_image_24_1]])*
