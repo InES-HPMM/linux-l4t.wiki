@@ -1,12 +1,12 @@
 ## Prebuilt L4T Image
 
-You can use our prebuilt Linux4Tegra image ([hdmi2csi/l4t-r24-1-dev-4K@a2b2fc9](https://github.com/InES-HPMM/linux-l4t/commit/a2b2fc94117be2974fae2919353f55f66e8174fb)) for the TX1 to skip the compiling of the L4T Image & drivers.
+You can use our prebuilt Linux4Tegra (r24.2.1) image ([hdmi2csi/l4t-r24-12.1@dd13899](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-2.1)) for the TX1 to skip the compiling of the L4T Image & drivers.
 
-(Deprecated: [[Prebuilt Image for L4T 24.1|l4t_prebuilt_image_24_1]])
+*(Deprecated: [[Prebuilt Image for L4T 24.1|l4t_prebuilt_image_24_1]])*
 
 ### Prerequisites
 * You need a host PC with Linux (e.g. Ubuntu 14.04 64bit) and a Nvidia Jetson TX1
-* Download [Nvidia Jetson TX1 64-bit Driver Package](http://developer.nvidia.com/embedded/dlc/l4t-jetson-tx1-driver-package-24-1-64-bit) to the host PC and unpack it
+* Download [Nvidia Jetson TX1 64-bit Driver Package](https://developer.nvidia.com/embedded/dlc/l4t-jetson-tx1-driver-package-24-2-1) to the host PC and unpack it (**new version for 24.2.1**)
 * Connect the TX1 to your host PC via Micro-USB and enter the recovery mode on the TX1 (keep pressing the REC-button while quickly pressing RST)
     * On your host you should see a new Nvidia USB device:
     ```shell
@@ -17,29 +17,56 @@ Bus 001 Device 080: ID 0955:7721 NVidia Corp.
     ``` 
 
 ### Howto flash the image to your TX1
-* Download the [prebuilt image](https://drive.switch.ch/index.php/s/8aT3MDE5EYXhpEZ)
-    * Unzip the image (14GB): 
-    ```shell
-$ gunzip tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img.gz
-    ```
-    * Download the [SHA1 checksum](https://drive.switch.ch/index.php/s/rUTnGwbZSSjcAH6)
-    * Check the checksum, should return `OK`:
-    ```shell
-$ sha1sum -c tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img.sha1sum
-    ```
 * Change directory to your _Nvidia Jetson TX1 64-bit Driver Package_
 * `$ cd Linux_for_Tegra/bootloader`
-* Flash the unzipped image to your TX1 (replace `YOURPATH` with the path to where you downloaded the image):
+* Download the [prebuilt image](https://drive.switch.ch/index.php/s/25ZwTm6PgK0RFGW)
+    * Unzip the image (14GB): 
+    ```shell
+$ gunzip tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty.img.gz
+    ```
+    * Download the [SHA1 checksum](https://drive.switch.ch/index.php/s/9Y2wVYUTkJ8T33x)
+    * Check the checksum, should return `OK`:
+    ```shell
+$ sha1sum -c tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty.img.sha1sum
+    ```
+* Flash the unzipped image to your TX1:
 ```shell
-$ sudo ./tegraflash.py --bl ./t210ref/cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --cmd "write APP YOURPATH/tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img"
+$ sudo ./tegraflash.py --bl ./t210ref/cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --cmd "write APP tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty.img"
 ```
 * This process takes around 25 min and should finish with:
 ```shell
 ...
 [   1.6931 ] Writing partition
-[   1.6947 ] tegradevflash --write APP /YOURPATH/Linux_for_Tegra/bootloader/tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img
+[   1.6947 ] tegradevflash --write APP /YOURPATH/Linux_for_Tegra/bootloader/tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty.img
 [   1.6962 ] Cboot version 00.01.0000
-[   2.5005 ] Writing partition APP with /YOURPATH/Linux_for_Tegra/bootloader/tx1_hdmi2csi_l4t_r24_1_4K_dev_a2b2fc9.img
+[   2.5005 ] Writing partition APP with /YOURPATH/Linux_for_Tegra/bootloader/tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty.img
+[   2.5013 ] [................................................] 100%
+[ 1389.8960 ]
+```
+* Since L4T 24.2.1 we also need to replace the *EBT* partition containing U-Boot:
+* Download the [prebuilt image for the EBT partition](https://drive.switch.ch/index.php/s/18GQQwVeG223VSq)
+    * Unzip the image (4MB): 
+    ```shell
+$ gunzip tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty_EBT.img.gz
+    ```
+    * Download the [SHA1 checksum for the EBT partition](https://drive.switch.ch/index.php/s/PgKvO7u6dG4FZ5D)
+    * Check the checksum, should return `OK`:
+    ```shell
+$ sha1sum -c tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty_EBT.img.sha1sum
+    ```
+* Change directory to your _Nvidia Jetson TX1 64-bit Driver Package_
+* `$ cd Linux_for_Tegra/bootloader`
+* Flash the unzipped EBT image to your TX1:
+```shell
+$ sudo ./tegraflash.py --bl ./t210ref/cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --cmd "write APP tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty_EBT.img"
+```
+* This process takes only a few seconds and should finish with:
+```shell
+...
+[   1.6931 ] Writing partition
+[   1.6947 ] tegradevflash --write APP /YOURPATH/Linux_for_Tegra/bootloader/tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty_EBT.img
+[   1.6962 ] Cboot version 00.01.0000
+[   2.5005 ] Writing partition APP with /YOURPATH/Linux_for_Tegra/bootloader/tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty_EBT.img
 [   2.5013 ] [................................................] 100%
 [ 1389.8960 ]
 ```
