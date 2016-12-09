@@ -17,7 +17,7 @@ The prebuilt image contains:
 ### Prerequisites
 * You need a host PC with Linux (e.g. Ubuntu 14.04 64bit) and a Nvidia Jetson TX1
 * Download [Nvidia Jetson TX1 64-bit Driver Package](https://developer.nvidia.com/embedded/dlc/l4t-jetson-tx1-driver-package-24-2-1) to the host PC and unpack it (**new version for 24.2.1**)
-* Connect the TX1 to your host PC via Micro-USB and enter the recovery mode on the TX1 (keep pressing the REC-button while quickly pressing RST)
+* Connect the TX1 to your host PC via Micro-USB and enter the recovery mode on the TX1 (hold down the REC-button while quickly pressing RST)
     * On your host you should see a new Nvidia USB device:
     ```shell
 $ lsusb
