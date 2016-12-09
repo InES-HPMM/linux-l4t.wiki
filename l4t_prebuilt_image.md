@@ -2,6 +2,8 @@
 
 You can use our prebuilt Linux4Tegra image ([hdmi2csi/l4t-r24-1-dev-4K@a2b2fc9](https://github.com/InES-HPMM/linux-l4t/commit/a2b2fc94117be2974fae2919353f55f66e8174fb)) for the TX1 to skip the compiling of the L4T Image & drivers.
 
+(Deprecated: [[Prebuilt Image for L4T 24.1|l4t_prebuilt_image_24_1]])
+
 ### Prerequisites
 * You need a host PC with Linux (e.g. Ubuntu 14.04 64bit) and a Nvidia Jetson TX1
 * Download [Nvidia Jetson TX1 64-bit Driver Package](http://developer.nvidia.com/embedded/dlc/l4t-jetson-tx1-driver-package-24-1-64-bit) to the host PC and unpack it
