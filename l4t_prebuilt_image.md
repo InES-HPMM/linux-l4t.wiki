@@ -64,8 +64,7 @@ $ gunzip tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty_EBT.img.gz
     ```shell
 $ sha1sum -c tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty_EBT.img.sha1sum
     ```
-* Change directory to your _Nvidia Jetson TX1 64-bit Driver Package_
-* `$ cd Linux_for_Tegra/bootloader`
+
 * Flash the unzipped EBT image to your TX1:
 ```shell
 $ sudo ./tegraflash.py --bl ./t210ref/cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --cmd "write APP tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty_EBT.img"
