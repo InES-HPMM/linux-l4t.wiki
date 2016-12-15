@@ -67,7 +67,7 @@ $ sha1sum -c tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty_EBT.img.sha1sum
 
 * Flash the unzipped EBT image to your TX1:
 ```shell
-$ sudo ./tegraflash.py --bl ./t210ref/cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --cmd "write APP tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty_EBT.img"
+$ sudo ./tegraflash.py --bl ./t210ref/cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --cmd "write EBT tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty_EBT.img"
 ```
 * This process takes only a few seconds and should finish with:
 ```shell
