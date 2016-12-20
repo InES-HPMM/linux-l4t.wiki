@@ -134,7 +134,8 @@ The current state of support for io-modes is described in [[Support for io-modes
 
 If you are interested in collaborating, we are happy to test out changes you made to the code or talk about possible improvements. You can contact us via email to kamm@zhaw.ch.
 
-## Example Pipelines
+## Examples
+### GStreamer
 #### Capturing and Rendering
 * Capture 2160p30 on HDMI-In A and render on HDMI Display
   * `gst-launch-1.0 v4l2src device=/dev/video0 ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=3840, height=2160, framerate=30/1, format=I420' ! nvoverlaysink sync=false`
@@ -164,3 +165,10 @@ a=rtpmap:33 MP2T/90000
 #### Recording
 * Save to disk (H.264 encoded)
   * `gst-launch-1.0 v4l2src ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), format=I420' ! queue ! omxh264enc bitrate=8000000 ! h264parse ! matroskamux ! filesink location=test_4k_h264.mkv -e`
+
+### Visionworks
+The HDMI2CSI board can be used as video source in Visionworks. Currently the performance is limited to 4-6 FPS due to a color space conversion that is executed in CPU, but a better performance is expected.
+For details please consult this forum thread: https://devtalk.nvidia.com/default/topic/980505/jetson-tx1/visionworks-cannot-fetch-the-frame-from-dev-video0-tc358840-/1
+
+### Multimedia API
+To be investigated.
