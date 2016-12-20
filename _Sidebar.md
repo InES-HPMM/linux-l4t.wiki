@@ -6,6 +6,7 @@
 ----
 #### HDMI2CSI Software
 * [Overview HDMI2CSI Module](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi)
+* [Driver Background Information](https://github.com/InES-HPMM/linux-l4t/wiki/driverBackgroundInformation)
 * [Custom GStreamer](https://github.com/InES-HPMM/linux-l4t/wiki/BuildGStreamer)
 * [io-modes](https://github.com/InES-HPMM/linux-l4t/wiki/io-modes)
 * [Pre-built image](https://github.com/InES-HPMM/linux-l4t/wiki/l4t_prebuilt_image)
