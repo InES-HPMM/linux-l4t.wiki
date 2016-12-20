@@ -167,8 +167,10 @@ a=rtpmap:33 MP2T/90000
   * `gst-launch-1.0 v4l2src ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), format=I420' ! queue ! omxh264enc bitrate=8000000 ! h264parse ! matroskamux ! filesink location=test_4k_h264.mkv -e`
 
 ### Visionworks
-The HDMI2CSI board can be used as video source in Visionworks. Currently the performance is limited to 4-6 FPS due to a color space conversion that is executed in CPU, but a better performance is expected.
+The HDMI2CSI board can be used as video source in Visionworks/OpenCV. Currently the performance is limited to 4-6 FPS due to a color space conversion that is executed in CPU, but a better performance is expected.
 For details please consult this forum thread: https://devtalk.nvidia.com/default/topic/980505/jetson-tx1/visionworks-cannot-fetch-the-frame-from-dev-video0-tc358840-/1
+
+Alternatively the GStreamer OpenCV plugins can be used for limited use cases. (Custom compiled GStreamer 1.8 Plugins-Bad: ` cvdilate, cvequalizehist, cverode, cvlaplace, cvsmooth, cvsobel, edgedetect, faceblur, facedetect, motioncells, pyramidsegment, templatematch, opencvtextoverlay, handdetect, skindetect, retinex, segmentation, grabcut, disparity`)
 
 ### Multimedia API
 To be investigated.
