@@ -5,7 +5,7 @@
 * [Compiling (or use our prebuilt image)](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi#compiling-the-kernel-and-drivers)
 * [Capturing Video](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi#capturing-hdmi-video-with-the-hdmi2csi-module)
 * [Future Development](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi#future-development)
-* [Tests](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi#tests)
+* [Examples](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi#examples)
 
 ----
 
