@@ -15,3 +15,4 @@
 ----
 #### Hardware
 * [HDMI2CSI Module Datasheet](https://github.com/InES-HPMM/linux-l4t/files/293254/HDMI2CSI_whitepaper.pdf)
+* [Order HDMI2CSI Module](http://www.pender.ch/products_zhaw.shtml)
