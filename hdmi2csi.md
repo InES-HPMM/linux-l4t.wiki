@@ -164,6 +164,10 @@ m=video 5000 RTP/AVP 33
 c=IN IP4 192.168.0.2
 a=rtpmap:33 MP2T/90000
   ```
+* Or receive it on a host PC with GStreamer:
+```
+gst-launch-1.0 udpsrc port=5000 caps="application/x-rtp,media=(string)video,clock-rate=(int)90000,encoding-name=(string)MP2T-ES" ! rtpbin ! rtpmp2tdepay ! tsdemux ! h264parse ! avdec_h264 ! videoconvert ! xvimagesink sync=false -vvv -e
+```
 
 #### Recording
 * Save to disk (H.264 encoded)
