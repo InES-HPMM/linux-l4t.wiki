@@ -1,6 +1,6 @@
 # Capture Audio from HDMI Input
 
-Currently (L4T R24.2.1) it is possible to capture audio, but only with these limitations:
+Currently (L4T R24.2.1@[dd13899](https://github.com/InES-HPMM/linux-l4t/commit/dd13899da4e5673624c9bd619e5524d22b321e7c)) it is possible to capture audio, but only with these limitations:
 * Only on HDMI-In-B
 * Max. 2 channels (stereo)
 * You need to connect some headers 
