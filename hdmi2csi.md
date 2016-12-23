@@ -138,7 +138,14 @@ The current state of support for io-modes is described in [[Support for io-modes
 If you are interested in collaborating, we are happy to test out changes you made to the code or talk about possible improvements. You can contact us via email to kamm@zhaw.ch.
 
 ## Examples
+Note that the `device=` parameter of v4l2src for 
+* `/dev/video0` selects HDMI-In A  
+* `dev/video2` selects HDMI-In B
 ### GStreamer
+Some of these pipelines may require GStreamer plugins that are only available in the custom built GStreamer 1.8.0. Therefore it is necessary to switch to it by changing environment variables:
+```
+export DISPLAY=:0; export LD_LIBRARY_PATH=/home/ubuntu/build/gst_1.8.0/out/lib/; export PATH=/home/ubuntu/build/gst_1.8.0/out/bin/:$PATH; export GST_PLUGIN_PATH=$LD_LIBRARY_PATH
+```
 #### Capturing and Rendering
 * Capture 2160p30 on HDMI-In A and render on HDMI Display
   * `gst-launch-1.0 v4l2src device=/dev/video0 ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=3840, height=2160, framerate=30/1, format=I420' ! nvoverlaysink sync=false`
@@ -154,17 +161,24 @@ If you are interested in collaborating, we are happy to test out changes you mad
   * `gst-launch-1.0 v4l2src device=/dev/video0 ! 'video/x-raw, width=3840, height=2160, format=UYVY, framerate=30/1' ! nvvidconv ! 'video/x-raw(memory:NVMM), width=3840, height=2160, format=NV12' ! nvtee ! nvivafilter cuda-process=true pre-process=true post-process=true customer-lib-name="libnvsample_cudaprocess.so" ! 'video/x-raw(memory:NVMM), format=(string)NV12' ! nvoverlaysink display-id=0 -e`
 
 #### Streaming
-* Stream RTP (H.265 encoded) <- warning: H.265 encoder has some problems with 2160p30
+##### H.265 Encode and Send on TX1, receive on PC with VLC
+* Stream RTP (H.265 encoded) of Input HDMI-A on TX1 <- warning: H.265 encoder has some problems with 2160p30
   * `gst-launch-1.0 v4l2src ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), format=I420' ! queue ! omxh265enc bitrate=2000000 ! 'video/x-h265, stream-format=(string)byte-stream' ! h265parse ! mpegtsmux ! rtpmp2tpay ! udpsink port=5000 async=false sync=false host=192.168.0.1`
   * Change `host=...` to the IP of the receiver
-  * On the receiver create a file `mpeg_ts.sdp` and open it with VLC:
+* On the receiver create a file `mpeg_ts.sdp` and open it with VLC:
   ```
 v=0
 m=video 5000 RTP/AVP 33
 c=IN IP4 192.168.0.2
 a=rtpmap:33 MP2T/90000
   ```
-* Or receive it on a host PC with GStreamer:
+
+##### H.264 Encode and Send on TX1, receive on PC with GStreamer
+* Stream RTP (H.264 encoded) Input of HDMI-B on TX1
+  * `gst-launch-1.0 v4l2src device=/dev/video2 ! 'video/x-raw, width=1920, height=1080, framerate=60/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), format=I420' ! queue ! omxh264enc bitrate=20000000 ! 'video/x-h264, stream-format=(string)byte-stream' ! h264parse ! mpegtsmux ! rtpmp2tpay ! udpsink port=5000 async=false sync=false host=192.168.0.1`
+  * Change `host=...` to the IP of the receiver
+  * Encoding bitrate may need to be adjusted, based on video content
+* And receive it on a host PC with GStreamer: (or with VLC, as described above)
 ```
 gst-launch-1.0 udpsrc port=5000 caps="application/x-rtp,media=(string)video,clock-rate=(int)90000,encoding-name=(string)MP2T-ES" ! rtpbin ! rtpmp2tdepay ! tsdemux ! h264parse ! avdec_h264 ! videoconvert ! xvimagesink sync=false -vvv -e
 ```
