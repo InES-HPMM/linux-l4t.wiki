@@ -167,12 +167,12 @@ export DISPLAY=:0; export LD_LIBRARY_PATH=/home/ubuntu/build/gst_1.8.0/out/lib/;
   * `gst-launch-1.0 v4l2src ! 'video/x-raw, width=3840, height=2160, framerate=30/1, format=UYVY' ! nvvidconv ! 'video/x-raw(memory:NVMM), format=I420' ! queue ! omxh265enc bitrate=2000000 ! 'video/x-h265, stream-format=(string)byte-stream' ! h265parse ! mpegtsmux ! rtpmp2tpay ! udpsink port=5000 async=false sync=false host=192.168.0.1`
   * Change `host=...` to the IP of the receiver
 * On the receiver create a file `mpeg_ts.sdp` and open it with VLC:
-  ```
+```
 v=0
 m=video 5000 RTP/AVP 33
 c=IN IP4 192.168.0.2
 a=rtpmap:33 MP2T/90000
-  ```
+```
 
 ##### H.264 Encode and Send on TX1, receive on PC with GStreamer
 * Stream RTP (H.264 encoded) Input of HDMI-B on TX1
