@@ -11,8 +11,8 @@ The prebuilt image contains:
     * including tc358840 configuration
   * Root File System 
     * default L4T 24.2.1 based on Ubuntu 16.04
-* EBT parition:
-  * U-Boot with modified pinmux config ([#1](https://github.com/InES-HPMM/linux-l4t/issues/1))
+* EBT partition:
+  * U-Boot with modified pinmux config (for details see [#1](https://github.com/InES-HPMM/linux-l4t/issues/1))
 
 ### Prerequisites
 * You need a host PC with Linux (e.g. Ubuntu 14.04 64bit) and a Nvidia Jetson TX1
@@ -32,24 +32,24 @@ Bus 001 Device 080: ID 0955:7721 NVidia Corp.
 * Download the [prebuilt image](https://drive.switch.ch/index.php/s/DljHwXNewLfAESn)
     * Unzip the image (14GB): 
     ```shell
-$ gunzip tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty.img.gz
+$ gunzip tx1_hdmi2csi_l4t_r24_2.1_g1685ac7.img.gz
     ```
     * Download the [SHA1 checksum](https://drive.switch.ch/index.php/s/lsiLYy8P6nVZ4XB)
     * Check the checksum, should return `OK`:
     ```shell
-$ sha1sum -c tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty.img.sha1sum
+$ sha1sum -c tx1_hdmi2csi_l4t_r24_2.1_g1685ac7.img.sha1sum
     ```
 * Flash the unzipped image to your TX1:
 ```shell
-$ sudo ./tegraflash.py --bl ./t210ref/cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --cmd "write APP tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty.img"
+$ sudo ./tegraflash.py --bl ./t210ref/cboot.bin --applet nvtboot_recovery.bin --chip 0x21 --cmd "write APP tx1_hdmi2csi_l4t_r24_2.1_g1685ac7.img"
 ```
 * This process takes around 25 min and should finish with:
 ```shell
 ...
 [   1.6931 ] Writing partition
-[   1.6947 ] tegradevflash --write APP /YOURPATH/Linux_for_Tegra/bootloader/tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty.img
+[   1.6947 ] tegradevflash --write APP /YOURPATH/Linux_for_Tegra/bootloader/tx1_hdmi2csi_l4t_r24_2.1_g1685ac7.img
 [   1.6962 ] Cboot version 00.01.0000
-[   2.5005 ] Writing partition APP with /YOURPATH/Linux_for_Tegra/bootloader/tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty.img
+[   2.5005 ] Writing partition APP with /YOURPATH/Linux_for_Tegra/bootloader/tx1_hdmi2csi_l4t_r24_2.1_g1685ac7.img
 [   2.5013 ] [................................................] 100%
 [ 1389.8960 ]
 ```
