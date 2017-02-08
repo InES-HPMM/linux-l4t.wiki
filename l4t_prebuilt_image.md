@@ -1,6 +1,6 @@
 ## Prebuilt L4T Image
 
-You can use our prebuilt Linux4Tegra (r24.2.1) image (based on [hdmi2csi/l4t-r24-2.1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-2.1)@[dd13899](https://github.com/InES-HPMM/linux-l4t/commit/dd13899da4e5673624c9bd619e5524d22b321e7c)) for the TX1 to skip the compiling of the Linux driver kernel. 
+You can use our prebuilt Linux4Tegra (r24.2.1) image (based on [hdmi2csi/l4t-r24-2.1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-2.1)@[1685ac7](https://github.com/InES-HPMM/linux-l4t/commit/1685ac7fe867fc0da4b1b0d9b035efdef4cda4f1)) for the TX1 to skip the compiling of the Linux driver kernel. 
 
 The prebuilt image contains:
 * APP partition:
