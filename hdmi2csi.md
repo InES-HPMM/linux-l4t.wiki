@@ -51,7 +51,7 @@ Background information about the drivers and their structure is available at [[d
 ## Compiling the kernel and drivers
 ### Quickstart 
 To get started quickly, flash the TX1 with our [[prebuilt image with L4T|l4t_prebuilt_image]]
-Warning: Currently only available for L4T 24.1. The new 24.2.1 is coming soon.
+The new 24.2.1 image is now available.
 ### Custom Kernel Compilation
 Users with knowledge of Linux may want to compile the kernel from our sources. More information about compiling the kernel are available at [[Custom Kernel Compilation|customKernelCompilation]].
 
