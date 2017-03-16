@@ -14,17 +14,21 @@ The prebuilt image contains:
 * EBT partition:
   * U-Boot with modified pinmux config (for details see [#1](https://github.com/InES-HPMM/linux-l4t/issues/1))
 
+### Before you begin
+* Before starting with our image, make sure your TX1 is flashed to the current L4T version 24.2.1 (you can use the [Jetpack](https://developer.nvidia.com/embedded/jetpack) from Nvidia, only select to flash the OS to the TX1, the other components are not necessary)
+<img src="https://cloud.githubusercontent.com/assets/19492370/24002297/a6ca6c2e-0a60-11e7-850b-21abc71458f4.png" alt="Drawing" width="492" height="538"/>
+
 ### Prerequisites
 * You need a host PC with Linux (e.g. Ubuntu 14.04 64bit) and a Nvidia Jetson TX1
 * Download [Nvidia Jetson TX1 64-bit Driver Package](https://developer.nvidia.com/embedded/dlc/l4t-jetson-tx1-driver-package-24-2-1) to the host PC and unpack it (**new version for 24.2.1**)
 * Connect the TX1 to your host PC via Micro-USB and enter the recovery mode on the TX1 (hold down the REC-button while quickly pressing RST)
     * On your host you should see a new Nvidia USB device:
     ```shell
-$ lsusb
-...
-Bus 001 Device 080: ID 0955:7721 NVidia Corp. 
-...
-    ``` 
+    $ lsusb
+    ...
+    Bus 001 Device 080: ID 0955:7721 NVidia Corp. 
+    ...
+    ```
 
 ### Howto flash the image to your TX1
 * Change directory to your _Nvidia Jetson TX1 64-bit Driver Package_
@@ -32,12 +36,12 @@ Bus 001 Device 080: ID 0955:7721 NVidia Corp.
 * Download the [prebuilt image](https://drive.switch.ch/index.php/s/DljHwXNewLfAESn)
     * Unzip the image (14GB): 
     ```shell
-$ gunzip tx1_hdmi2csi_l4t_r24_2.1_g1685ac7.img.gz
+    $ gunzip tx1_hdmi2csi_l4t_r24_2.1_g1685ac7.img.gz
     ```
     * Download the [SHA1 checksum](https://drive.switch.ch/index.php/s/lsiLYy8P6nVZ4XB)
     * Check the checksum, should return `OK`:
     ```shell
-$ sha1sum -c tx1_hdmi2csi_l4t_r24_2.1_g1685ac7.img.sha1sum
+    $ sha1sum -c tx1_hdmi2csi_l4t_r24_2.1_g1685ac7.img.sha1sum
     ```
 * Flash the unzipped image to your TX1:
 ```shell
@@ -57,12 +61,12 @@ $ sudo ./tegraflash.py --bl ./t210ref/cboot.bin --applet nvtboot_recovery.bin --
 * Download the [prebuilt image for the EBT partition](https://drive.switch.ch/index.php/s/18GQQwVeG223VSq)
     * Unzip the image (4MB): 
     ```shell
-$ gunzip tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty_EBT.img.gz
+    $ gunzip tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty_EBT.img.gz
     ```
     * Download the [SHA1 checksum for the EBT partition](https://drive.switch.ch/index.php/s/PgKvO7u6dG4FZ5D)
     * Check the checksum, should return `OK`:
     ```shell
-$ sha1sum -c tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty_EBT.img.sha1sum
+    $ sha1sum -c tx1_hdmi2csi_l4t_r24_2.1_gdd13899-dirty_EBT.img.sha1sum
     ```
 
 * Flash the unzipped EBT image to your TX1:
@@ -137,13 +141,13 @@ Command tegrarcm --download ebt cboot.bin 0 0
 * HDMI-display resolution is not as expected
     * Inspect the possible resolutions:
     ```shell
-$ export DISPLAY=:0
-$ xrandr
+    $ export DISPLAY=:0
+    $ xrandr
     ```
     * Set the resolution of the display to 2160p30:
     ```shell
-$ export DISPLAY=:0
-$ xrandr --output HDMI-0 --mode 3840x2160 --rate 30.0
+    $ export DISPLAY=:0
+    $ xrandr --output HDMI-0 --mode 3840x2160 --rate 30.0
     ```
 
 * GStreamer Pipeline fails
