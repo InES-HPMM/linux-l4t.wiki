@@ -33,7 +33,7 @@ The supported features vary based on the branch:
 
 Deprecated: [hdmi2cs/l4t-r23-1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1), [hdmi2cs/l4t-r23-1-dev-4K](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r23-1-dev-4K), [hdmi2cs/l4t-r24-1](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-1) 
 
-#####Drivers for L4T R24.2.1 
+##### Drivers for L4T R24.2.1 
 The drivers have now been ported to L4T 24.2.1. 
 
 Please note:
