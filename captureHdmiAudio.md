@@ -3,15 +3,19 @@
 Currently (L4T R24.2.1@[dd13899](https://github.com/InES-HPMM/linux-l4t/commit/dd13899da4e5673624c9bd619e5524d22b321e7c)) it is possible to capture audio, but only with these limitations:
 * Only on HDMI-In-B
 * Max. 2 channels (stereo)
-* You need to connect some headers 
+* You need to connect some headers with wires
 
-The HDMI-In A is fixed connected to I2S4 through the camera connector on the Jetson TX1 board. Unfortunately we have not yet found a way to use I2S4. But for HDMI-In B the I2S connections are connected to a 0.1" header (X501) on the HDMI2CSI board. These pins can be connected to I2S1 which is available on J21 header of the Jetson.
+The HDMI-In A is fixed connected to I2S4 through the camera connector on the Jetson TX1 board. We have not yet found a way to use I2S4. 
+But for HDMI-In B the I2S connections are connected to a 0.1" header (X501) on the HDMI2CSI board. These pins can be connected to I2S1 which is available on J21 header of the Jetson.
 
 To capture stereo audio on HDMI-In-B follow these steps:
 
 ### Connect the I2S pins
-Use pin header cables to connect the 4 pins of the I2S interface (GND, CLK, OUT, LRC) from the X501 connector on the HDMI2CSI board to the J21 header of the Jetson board. Make sure to twist the cables to reduce EMI.
-<img src="https://cloud.githubusercontent.com/assets/19492370/21427602/c1844046-c855-11e6-82d6-95e5352cdb0d.png" alt="hdmi2csi-audio-hdmi-b-connections.png" width="600px;"/>
+Use wires to connect the 4 pins of the I2S interface (GND, CLK, OUT, LRC) from the X501 connector on the HDMI2CSI board to the J21 header of the Jetson board. Make sure to twist the wires to reduce EMI. (Optimal is to twist each signal with a ground wire)
+<img src="https://cloud.githubusercontent.com/assets/19492370/21427602/c1844046-c855-11e6-82d6-95e5352cdb0d.png" alt="hdmi2csi-audio-hdmi-b.png" width="600px;"/>
+
+#### Example for twisted wires
+<img src="https://cloud.githubusercontent.com/assets/19492370/24791372/21b6bad0-1b7a-11e7-8af1-eefa6a98a57e.jpg" alt="hdmi2csi-audio-twisted-wires.jpg" width="600px;"/>
 
 ### Commands to enable audio capturing
 First we need to export some GPIOs to make them available for user space:
