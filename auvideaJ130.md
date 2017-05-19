@@ -1,4 +1,4 @@
-## General information
+## General Information
  * For general Information about using HDMI input: [see HDMI2CSI](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi#the-hdmi2csi-module)
  * The driver for the J130 Board requires a change in the device tree, download the source from the branch: [l4t-r24-2.1-auvideaj130](https://github.com/InES-HPMM/linux-l4t/tree/hdmi2csi/l4t-r24-2.1-auvideaj130)
 
