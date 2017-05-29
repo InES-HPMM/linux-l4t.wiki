@@ -8,7 +8,7 @@
 * [Overview HDMI2CSI Module](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi)
 * [Driver Background Information](https://github.com/InES-HPMM/linux-l4t/wiki/driverBackgroundInformation)
 * [Custom GStreamer](https://github.com/InES-HPMM/linux-l4t/wiki/BuildGStreamer)
-* [io-modes](https://github.com/InES-HPMM/linux-l4t/wiki/io-modes)
+* [Efficient Data Transfers (io-modes)](https://github.com/InES-HPMM/linux-l4t/wiki/io-modes)
 * [Pre-built image](https://github.com/InES-HPMM/linux-l4t/wiki/l4t_prebuilt_image)
 * [Troubleshooting](https://github.com/InES-HPMM/linux-l4t/wiki/l4t_prebuilt_image#troubleshooting)
 * [Examples](https://github.com/InES-HPMM/linux-l4t/wiki/hdmi2csi#examples)
