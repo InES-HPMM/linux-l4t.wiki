@@ -142,8 +142,8 @@ If you are interested in collaborating, we are happy to test out changes you mad
 
 ## Examples
 Note that the `device=` parameter of v4l2src for 
-* `/dev/video0` selects HDMI-In A  
-* `/dev/video2` selects HDMI-In B
+* `/dev/video0` selects HDMI-In A  (maximum resolution 2160p30)
+* `/dev/video2` selects HDMI-In B  (maximum resolution 1080p60)
 
 ### GStreamer
 Some of these pipelines may require GStreamer plugins that are only available in the custom built GStreamer 1.8.0. Therefore it is necessary to switch to it by changing environment variables:
