@@ -10,3 +10,13 @@
 To enable the interrupt for HDMI-2 an additional connection is required:
 
 ![Connect Interrupt](https://cloud.githubusercontent.com/assets/19553922/26251600/18f06b1c-3cae-11e7-9aaf-6a659fdbda40.png)
+
+## Capturing Video
+For the pipelines refer to this page: [[Capturing HDMI|hdmi2csi#capturing-hdmi-video-with-the-hdmi2csi-module]]
+
+**Note that the `device=` parameter of v4l2src for the Auvidea J130 are different:**
+
+ `/dev/video0` selects HDMI-In A (maximum resolution 1080p60)
+
+ `/dev/video1` selects HDMI-In B (maximum resolution 2160p30)
+
