@@ -15,7 +15,7 @@ The prebuilt image contains:
   * U-Boot with modified pinmux config (for details see [#1](https://github.com/InES-HPMM/linux-l4t/issues/1))
 
 ### Before you begin
-* Before starting with our image, make sure your TX1 is flashed to the current L4T version 24.2.1 (you can use the [Jetpack](https://developer.nvidia.com/embedded/jetpack) from Nvidia, only select to flash the OS to the TX1, the other components are not necessary)
+* Before starting with our image, make sure your TX1 is flashed to the current L4T version 24.2.1 (you can use the [Jetpack](https://developer.nvidia.com/embedded/jetpack-2_3_1) from Nvidia, only select to flash the OS to the TX1, the other components are not necessary)
 <img src="https://cloud.githubusercontent.com/assets/19492370/24002297/a6ca6c2e-0a60-11e7-850b-21abc71458f4.png" alt="Drawing" width="492" height="538"/>
 
 ### Prerequisites
