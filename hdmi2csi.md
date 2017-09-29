@@ -194,8 +194,19 @@ gst-launch-1.0 udpsrc port=5000 caps="application/x-rtp,media=(string)video,cloc
 ### Visionworks
 The HDMI2CSI board can be used as video source in Visionworks/OpenCV. Currently the performance is limited to 4-6 FPS due to a color space conversion that is executed in CPU, but a better performance is expected.
 For details please consult this forum thread: https://devtalk.nvidia.com/default/topic/980505/jetson-tx1/visionworks-cannot-fetch-the-frame-from-dev-video0-tc358840-/1
+The only modification necessary is one line in the nvxio package, that defines the video format.
 
+```
 Alternatively the GStreamer OpenCV plugins can be used for limited use cases. (Custom compiled GStreamer 1.8 Plugins-Bad: ` cvdilate, cvequalizehist, cverode, cvlaplace, cvsmooth, cvsobel, edgedetect, faceblur, facedetect, motioncells, pyramidsegment, templatematch, opencvtextoverlay, handdetect, skindetect, retinex, segmentation, grabcut, disparity`)
+```
+
+### OpenCV
+Basic support for capturing with OpenCV was added in L4T 24.2.1 with commit https://github.com/InES-HPMM/linux-l4t/commit/b09bf71699a1c3e0b2f8f6a16e437c3ef218b57a
+##### OpenCV Capture API
+To set up video capture in OpenCV, use `cv2.VideoCapture(device)` where `device` is the camera-index (the same as in `/dev/video`**0-2**).
+Compare: http://docs.opencv.org/2.4/modules/highgui/doc/reading_and_writing_images_and_video.html
+
+Current issues: Format negotiation, Clean exit
 
 ### Multimedia API
 To be investigated.
