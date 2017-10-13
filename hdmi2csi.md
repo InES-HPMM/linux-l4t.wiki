@@ -20,7 +20,7 @@ More information about the hardware as well as contact information for ordering 
 Fig. 1:  The HDMI2CSI Board attached to the [Nvidia TX1 Evaluation Board](http://www.nvidia.com/object/jetson-tx1-dev-kit.html)
 
 ## Drivers
-The drivers to use the HDMI2CSI board are available in the https://github.com/InES-HPMM/linux-l4t/ repository. The OS is [Linux4Tegra](https://developer.nvidia.com/embedded/linux-tegra) from Nvidia, which is based on the Linux kernel 3.10. Our different branches are forks of the original Linux by Nvidia with our custom drivers for the TC358840 HDMI-to-CSI bridge chip on top. Currently we support L4T versions 24.1 and 24.2.1. All new development is done on 24.2.1.
+The drivers to use the HDMI2CSI board are available in the https://github.com/InES-HPMM/linux-l4t/ repository. The OS is [Linux4Tegra](https://developer.nvidia.com/embedded/linux-tegra) from Nvidia, which is based on the Linux kernel 3.10. Our different branches are forks of the original Linux by Nvidia with our custom drivers for the TC358840 HDMI-to-CSI bridge chip on top. This repository supports L4T versions 24.1 and 24.2.1. All new development is done on 28.1, based on Kernel version 4.4 (see [new Development Wiki](https://github.com/InES-HPMM/linux-l4t-4.4/wiki/hdmi2csi)).
 
 #### Features
 Our drivers allow capturing of HDMI sources in formats up to 2160p30 (UHD).
